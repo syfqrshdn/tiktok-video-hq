@@ -16,7 +16,7 @@
   "slides": [
     {
       "id": "slide-01-hero",
-      "image": "keyframes/slide-01-hero.jpg",
+      "image": "slides/01_hero.png",
       "duration_sec": 3,
       "layout": "hero_hook",
       "depth_layer": true,
@@ -61,7 +61,7 @@
     },
     {
       "id": "slide-02-callouts",
-      "image": "keyframes/slide-02-callouts.jpg",
+      "image": "slides/02_callouts.png",
       "duration_sec": 3.2,
       "layout": "callout_pointers",
       "depth_layer": true,
@@ -170,13 +170,13 @@
     },
     {
       "id": "slide-03-compare",
-      "image": "keyframes/slide-03-compare.jpg",
+      "image": "slides/03_compare.png",
       "duration_sec": 3.4,
       "layout": "comparison_split",
       "depth_layer": false,
       "auto_studio": false,
       "depth_config": {
-        "parallax_strength": 0.45,
+        "parallax_strength": 0.25,
         "light_sweep_angle": 28,
         "depth_text_opacity": 0.24,
         "cutout_feather": 1.5
@@ -263,7 +263,7 @@
     },
     {
       "id": "slide-04-specs",
-      "image": "keyframes/slide-04-specs.jpg",
+      "image": "slides/04_specs.png",
       "duration_sec": 3.2,
       "layout": "spec_pills",
       "depth_layer": true,
@@ -328,7 +328,7 @@
     },
     {
       "id": "slide-05-outro",
-      "image": "keyframes/slide-05-outro.jpg",
+      "image": "slides/05_outro.png",
       "duration_sec": 2.8,
       "layout": "outro",
       "depth_layer": true,
