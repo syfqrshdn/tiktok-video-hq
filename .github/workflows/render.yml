@@ -33,9 +33,9 @@ concurrency:
 
 jobs:
   render:
-    uses: syfqrshdn/video-studio-engine/.github/workflows/render-product.yml@v1
+    uses: syfqrshdn/video-studio-engine/.github/workflows/render-product.yml@main
     with:
       product_slug: ${{ inputs.product_slug }}
       render_mode_override: ${{ inputs.render_mode_override }}
-      engine_ref: "v1"
+      engine_ref: "main"
     secrets: inherit
