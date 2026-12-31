@@ -3,7 +3,9 @@
   "product_slug": "atlas-lever-belt",
   "product_name": "Atlas Originals Lever Belt",
   "render_mode": "draft",
-  "render_targets": ["en_soft"],
+  "render_targets": [
+    "en_soft"
+  ],
   "theme": "dark_blueprint",
   "theme_overrides": {
     "accent_color": "#C1121F",
@@ -14,8 +16,8 @@
   "slides": [
     {
       "id": "slide-01-hero",
-      "image": "slides/01_hero.png",
-      "duration_sec": 3.0,
+      "image": "keyframes/slide-01-hero.jpg",
+      "duration_sec": 3,
       "layout": "hero_hook",
       "depth_layer": true,
       "auto_studio": false,
@@ -32,34 +34,34 @@
       },
       "copy": {
         "en_soft": {
-          "badge": "ATLAS ORIGINALS",
           "headline": "10MM OR 13MM LEVER BELT?",
           "subheadline": "Lower back support for squats, overhead presses & deadlifts.",
-          "depth_text": "10CM"
+          "depth_text": "10CM",
+          "badge": "ATLAS ORIGINALS"
         },
         "en_hard": {
-          "badge": "ATLAS ORIGINALS",
           "headline": "10MM OR 13MM LEVER BELT?",
           "subheadline": "Lower back support for squats, overhead presses & deadlifts.",
-          "depth_text": "10CM"
+          "depth_text": "10CM",
+          "badge": "ATLAS ORIGINALS"
         },
         "bm_soft": {
-          "badge": "ATLAS ORIGINALS",
           "headline": "10MM OR 13MM LEVER BELT?",
           "subheadline": "Lower back support for squats, overhead presses & deadlifts.",
-          "depth_text": "10CM"
+          "depth_text": "10CM",
+          "badge": "ATLAS ORIGINALS"
         },
         "bm_hard": {
-          "badge": "ATLAS ORIGINALS",
           "headline": "10MM OR 13MM LEVER BELT?",
           "subheadline": "Lower back support for squats, overhead presses & deadlifts.",
-          "depth_text": "10CM"
+          "depth_text": "10CM",
+          "badge": "ATLAS ORIGINALS"
         }
       }
     },
     {
       "id": "slide-02-callouts",
-      "image": "slides/02_callouts.png",
+      "image": "keyframes/slide-02-callouts.jpg",
       "duration_sec": 3.2,
       "layout": "callout_pointers",
       "depth_layer": true,
@@ -77,9 +79,9 @@
       },
       "copy": {
         "en_soft": {
-          "badge": "BUILD & FIT",
           "headline": "CONSISTENT BRACE, EVERY SET.",
           "depth_text": "LEVER",
+          "badge": "BUILD & FIT",
           "callouts": [
             {
               "zone": "top-left",
@@ -99,9 +101,9 @@
           ]
         },
         "en_hard": {
-          "badge": "BUILD & FIT",
           "headline": "CONSISTENT BRACE, EVERY SET.",
           "depth_text": "LEVER",
+          "badge": "BUILD & FIT",
           "callouts": [
             {
               "zone": "top-left",
@@ -121,9 +123,9 @@
           ]
         },
         "bm_soft": {
-          "badge": "BUILD & FIT",
           "headline": "CONSISTENT BRACE, EVERY SET.",
           "depth_text": "LEVER",
+          "badge": "BUILD & FIT",
           "callouts": [
             {
               "zone": "top-left",
@@ -143,9 +145,9 @@
           ]
         },
         "bm_hard": {
-          "badge": "BUILD & FIT",
           "headline": "CONSISTENT BRACE, EVERY SET.",
           "depth_text": "LEVER",
+          "badge": "BUILD & FIT",
           "callouts": [
             {
               "zone": "top-left",
@@ -168,11 +170,17 @@
     },
     {
       "id": "slide-03-compare",
-      "image": "slides/03_compare.png",
+      "image": "keyframes/slide-03-compare.jpg",
       "duration_sec": 3.4,
       "layout": "comparison_split",
       "depth_layer": false,
       "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
       "sfx": {
         "enter": "whoosh",
         "accent": "ui_tick",
@@ -180,8 +188,8 @@
       },
       "copy": {
         "en_soft": {
-          "badge": "TWO THICKNESS OPTIONS",
           "headline": "PICKING 10MM VS 13MM.",
+          "badge": "TWO THICKNESS OPTIONS",
           "comparison": {
             "left_title": "10MM · RED SUEDE",
             "left_specs": [
@@ -198,8 +206,8 @@
           }
         },
         "en_hard": {
-          "badge": "TWO THICKNESS OPTIONS",
           "headline": "PICKING 10MM VS 13MM.",
+          "badge": "TWO THICKNESS OPTIONS",
           "comparison": {
             "left_title": "10MM · RED SUEDE",
             "left_specs": [
@@ -216,8 +224,8 @@
           }
         },
         "bm_soft": {
-          "badge": "TWO THICKNESS OPTIONS",
           "headline": "PICKING 10MM VS 13MM.",
+          "badge": "TWO THICKNESS OPTIONS",
           "comparison": {
             "left_title": "10MM · RED SUEDE",
             "left_specs": [
@@ -234,8 +242,8 @@
           }
         },
         "bm_hard": {
-          "badge": "TWO THICKNESS OPTIONS",
           "headline": "PICKING 10MM VS 13MM.",
+          "badge": "TWO THICKNESS OPTIONS",
           "comparison": {
             "left_title": "10MM · RED SUEDE",
             "left_specs": [
@@ -255,7 +263,7 @@
     },
     {
       "id": "slide-04-specs",
-      "image": "slides/04_specs.png",
+      "image": "keyframes/slide-04-specs.jpg",
       "duration_sec": 3.2,
       "layout": "spec_pills",
       "depth_layer": true,
@@ -273,9 +281,9 @@
       },
       "copy": {
         "en_soft": {
-          "badge": "VERIFIED SPECS",
           "headline": "COMPETITION & SIZING FACTS.",
           "depth_text": "SPECS",
+          "badge": "VERIFIED SPECS",
           "spec_pills": [
             "MAP Approved (IPF Local & GPA)",
             "Suede Leather · 10mm or 13mm",
@@ -284,9 +292,9 @@
           ]
         },
         "en_hard": {
-          "badge": "VERIFIED SPECS",
           "headline": "COMPETITION & SIZING FACTS.",
           "depth_text": "SPECS",
+          "badge": "VERIFIED SPECS",
           "spec_pills": [
             "MAP Approved (IPF Local & GPA)",
             "Suede Leather · 10mm or 13mm",
@@ -295,9 +303,9 @@
           ]
         },
         "bm_soft": {
-          "badge": "VERIFIED SPECS",
           "headline": "COMPETITION & SIZING FACTS.",
           "depth_text": "SPECS",
+          "badge": "VERIFIED SPECS",
           "spec_pills": [
             "MAP Approved (IPF Local & GPA)",
             "Suede Leather · 10mm or 13mm",
@@ -306,9 +314,9 @@
           ]
         },
         "bm_hard": {
-          "badge": "VERIFIED SPECS",
           "headline": "COMPETITION & SIZING FACTS.",
           "depth_text": "SPECS",
+          "badge": "VERIFIED SPECS",
           "spec_pills": [
             "MAP Approved (IPF Local & GPA)",
             "Suede Leather · 10mm or 13mm",
@@ -320,7 +328,7 @@
     },
     {
       "id": "slide-05-outro",
-      "image": "slides/05_outro.png",
+      "image": "keyframes/slide-05-outro.jpg",
       "duration_sec": 2.8,
       "layout": "outro",
       "depth_layer": true,
