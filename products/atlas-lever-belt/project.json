@@ -3,13 +3,13 @@
   "product_slug": "atlas-lever-belt",
   "product_name": "Atlas Originals Lever Belt",
   "render_mode": "draft",
-  "render_targets": ["all"],
+  "render_targets": ["en_soft"],
   "theme": "dark_blueprint",
   "theme_overrides": {
-    "accent_color": "#E63946",
-    "card_opacity": 0.88
+    "accent_color": "#C1121F",
+    "card_opacity": 0.86
   },
-  "motion_preset": "sleek_tech",
+  "motion_preset": "clean_camera",
   "closing_style": "seamless_loop",
   "slides": [
     {
@@ -20,40 +20,40 @@
       "depth_layer": true,
       "auto_studio": false,
       "depth_config": {
-        "parallax_strength": 0.45,
+        "parallax_strength": 0.25,
         "light_sweep_angle": 28,
         "depth_text_opacity": 0.24,
         "cutout_feather": 1.5
       },
       "sfx": {
         "enter": "sub_hit",
-        "accent": "metallic_snap",
-        "exit": "whoosh"
+        "accent": "none",
+        "exit": "none"
       },
       "copy": {
         "en_soft": {
-          "badge": "POWERLIFTING SPEC",
-          "headline": "STOP BRACING WITH A SOFT BELT.",
-          "subheadline": "Why serious lifters switch to a 1-sec lever.",
-          "depth_text": "LOCKED IN"
+          "badge": "ATLAS ORIGINALS",
+          "headline": "10MM OR 13MM LEVER BELT?",
+          "subheadline": "Lower back support for squats, overhead presses & deadlifts.",
+          "depth_text": "10CM"
         },
         "en_hard": {
-          "badge": "MAP APPROVED",
-          "headline": "1 SECOND TO LOCK. ZERO GIVE.",
-          "subheadline": "10mm Red vs 13mm Grey Suede Lever Belt.",
-          "depth_text": "LOCKED IN"
+          "badge": "ATLAS ORIGINALS",
+          "headline": "10MM OR 13MM LEVER BELT?",
+          "subheadline": "Lower back support for squats, overhead presses & deadlifts.",
+          "depth_text": "10CM"
         },
         "bm_soft": {
-          "badge": "SPEK POWERLIFTING",
-          "headline": "BELT LEMBIK TAK CUKUP SUPPORT.",
-          "subheadline": "Ini sebab lifter pilih lever belt 10cm.",
-          "depth_text": "KUNCI PENUH"
+          "badge": "ATLAS ORIGINALS",
+          "headline": "10MM OR 13MM LEVER BELT?",
+          "subheadline": "Lower back support for squats, overhead presses & deadlifts.",
+          "depth_text": "10CM"
         },
         "bm_hard": {
-          "badge": "LULUS MAP",
-          "headline": "LOCK 1 SAAT. SUPPORT PADU.",
-          "subheadline": "10mm Merah vs 13mm Kelabu Suede.",
-          "depth_text": "KUNCI PENUH"
+          "badge": "ATLAS ORIGINALS",
+          "headline": "10MM OR 13MM LEVER BELT?",
+          "subheadline": "Lower back support for squats, overhead presses & deadlifts.",
+          "depth_text": "10CM"
         }
       }
     },
@@ -65,102 +65,102 @@
       "depth_layer": true,
       "auto_studio": false,
       "depth_config": {
-        "parallax_strength": 0.45,
+        "parallax_strength": 0.25,
         "light_sweep_angle": 28,
         "depth_text_opacity": 0.24,
         "cutout_feather": 1.5
       },
       "sfx": {
-        "enter": "ui_tick",
-        "accent": "metallic_snap",
-        "exit": "whoosh"
+        "enter": "metallic_snap",
+        "accent": "ui_tick",
+        "exit": "none"
       },
       "copy": {
         "en_soft": {
-          "badge": "BUILT FOR HEAVY SETS",
-          "headline": "ENGINEERED TO HOLD YOUR CORE.",
-          "depth_text": "DETAIL",
+          "badge": "BUILD & FIT",
+          "headline": "CONSISTENT BRACE, EVERY SET.",
+          "depth_text": "LEVER",
           "callouts": [
             {
               "zone": "top-left",
-              "label": "1-Sec Lever Lock",
-              "sublabel": "Same tightness every set"
+              "label": "Quick-Lock Lever",
+              "sublabel": "Same tightness each set"
             },
             {
               "zone": "mid-left",
-              "label": "Cowhide + Suede",
-              "sublabel": "Stiff core, zero shirt slip"
+              "label": "Suede Leather",
+              "sublabel": "10mm or 13mm thickness"
             },
             {
               "zone": "bottom-left",
-              "label": "10cm Uniform Width",
-              "sublabel": "Full 360° core wall"
+              "label": "10cm Width",
+              "sublabel": "Even lower back support"
             }
           ]
         },
         "en_hard": {
-          "badge": "PRO HARDWARE",
-          "headline": "FLIP. LOCK. LIFT HEAVIER.",
-          "depth_text": "DETAIL",
+          "badge": "BUILD & FIT",
+          "headline": "CONSISTENT BRACE, EVERY SET.",
+          "depth_text": "LEVER",
           "callouts": [
             {
               "zone": "top-left",
-              "label": "1-Sec Lever Lock",
-              "sublabel": "Zero prong struggle"
+              "label": "Quick-Lock Lever",
+              "sublabel": "Same tightness each set"
             },
             {
               "zone": "mid-left",
-              "label": "100% Stiff Cowhide",
-              "sublabel": "Dual-side suede grip"
+              "label": "Suede Leather",
+              "sublabel": "10mm or 13mm thickness"
             },
             {
               "zone": "bottom-left",
-              "label": "10cm Comp Width",
-              "sublabel": "Built for squats & deads"
+              "label": "10cm Width",
+              "sublabel": "Even lower back support"
             }
           ]
         },
         "bm_soft": {
-          "badge": "BINAAN KUKUH",
-          "headline": "DIREKA UNTUK SET BERAT.",
-          "depth_text": "KUALITI",
+          "badge": "BUILD & FIT",
+          "headline": "CONSISTENT BRACE, EVERY SET.",
+          "depth_text": "LEVER",
           "callouts": [
             {
               "zone": "top-left",
-              "label": "Lever 1 Saat",
-              "sublabel": "Ketat sekata tiap set"
+              "label": "Quick-Lock Lever",
+              "sublabel": "Same tightness each set"
             },
             {
               "zone": "mid-left",
-              "label": "Kulit Lembu + Suede",
-              "sublabel": "Keras & tak licin"
+              "label": "Suede Leather",
+              "sublabel": "10mm or 13mm thickness"
             },
             {
               "zone": "bottom-left",
-              "label": "Lebar Sekata 10cm",
-              "sublabel": "Support pinggang 360°"
+              "label": "10cm Width",
+              "sublabel": "Even lower back support"
             }
           ]
         },
         "bm_hard": {
-          "badge": "SPEK KOMPETISI",
-          "headline": "KLIK. KUNCI. ANGKAT PADU.",
-          "depth_text": "KUALITI",
+          "badge": "BUILD & FIT",
+          "headline": "CONSISTENT BRACE, EVERY SET.",
+          "depth_text": "LEVER",
           "callouts": [
             {
               "zone": "top-left",
-              "label": "Lever Pantas 1 Saat",
-              "sublabel": "Tak payah tarik buckle"
+              "label": "Quick-Lock Lever",
+              "sublabel": "Same tightness each set"
             },
             {
               "zone": "mid-left",
-              "label": "100% Kulit Asli",
-              "sublabel": "Lapisan suede dua sisi"
+              "label": "Suede Leather",
+              "sublabel": "10mm or 13mm thickness"
             },
             {
               "zone": "bottom-left",
-              "label": "Lebar 10cm Standard",
-              "sublabel": "Stabil untuk squat & deadlift"
+              "label": "10cm Width",
+              "sublabel": "Even lower back support"
             }
           ]
         }
@@ -176,78 +176,78 @@
       "sfx": {
         "enter": "whoosh",
         "accent": "ui_tick",
-        "exit": "whoosh"
+        "exit": "none"
       },
       "copy": {
         "en_soft": {
-          "badge": "CHOOSE YOUR THICKNESS",
-          "headline": "10MM VS 13MM SUEDE",
+          "badge": "TWO THICKNESS OPTIONS",
+          "headline": "PICKING 10MM VS 13MM.",
           "comparison": {
-            "left_title": "10MM RED SUEDE",
+            "left_title": "10MM · RED SUEDE",
             "left_specs": [
-              "Faster break-in",
-              "Versatile SBD fit",
-              "Daily training pick"
+              "Easier break-in",
+              "10cm uniform width",
+              "Daily training support"
             ],
-            "right_title": "13MM GREY SUEDE",
+            "right_title": "13MM · GREY SUEDE",
             "right_specs": [
-              "Maximum stiff wall",
-              "Zero flex on maxes",
-              "Heavy squat & deadlift"
+              "Stiffer suede leather",
+              "10cm uniform width",
+              "Firmer wall under heavy load"
             ]
           }
         },
         "en_hard": {
-          "badge": "2 PRO OPTIONS",
-          "headline": "PICK YOUR SUPPORT LEVEL.",
+          "badge": "TWO THICKNESS OPTIONS",
+          "headline": "PICKING 10MM VS 13MM.",
           "comparison": {
-            "left_title": "10MM RED SUEDE",
+            "left_title": "10MM · RED SUEDE",
             "left_specs": [
-              "Quick break-in",
-              "All-round SBD",
-              "Snug & responsive"
+              "Easier break-in",
+              "10cm uniform width",
+              "Daily training support"
             ],
-            "right_title": "13MM GREY SUEDE",
+            "right_title": "13MM · GREY SUEDE",
             "right_specs": [
-              "Max core rigidity",
-              "Built for heavy PRs",
-              "Competition-grade wall"
+              "Stiffer suede leather",
+              "10cm uniform width",
+              "Firmer wall under heavy load"
             ]
           }
         },
         "bm_soft": {
-          "badge": "PILIH KETEBALAN",
-          "headline": "10MM VS 13MM SUEDE",
+          "badge": "TWO THICKNESS OPTIONS",
+          "headline": "PICKING 10MM VS 13MM.",
           "comparison": {
-            "left_title": "10MM MERAH",
+            "left_title": "10MM · RED SUEDE",
             "left_specs": [
-              "Cepat selesa dipakai",
-              "Sesuai semua SBD",
-              "Terbaik latihan harian"
+              "Easier break-in",
+              "10cm uniform width",
+              "Daily training support"
             ],
-            "right_title": "13MM KELABU",
+            "right_title": "13MM · GREY SUEDE",
             "right_specs": [
-              "Paling keras & kukuh",
-              "Tak melentur bila berat",
-              "Squat & deadlift maksimum"
+              "Stiffer suede leather",
+              "10cm uniform width",
+              "Firmer wall under heavy load"
             ]
           }
         },
         "bm_hard": {
-          "badge": "2 PILIHAN PRO",
-          "headline": "PILIH TAHAP SUPPORT ANDA.",
+          "badge": "TWO THICKNESS OPTIONS",
+          "headline": "PICKING 10MM VS 13MM.",
           "comparison": {
-            "left_title": "10MM MERAH",
+            "left_title": "10MM · RED SUEDE",
             "left_specs": [
-              "Break-in pantas",
-              "Fleksibel & padu",
-              "Daily driver SBD"
+              "Easier break-in",
+              "10cm uniform width",
+              "Daily training support"
             ],
-            "right_title": "13MM KELABU",
+            "right_title": "13MM · GREY SUEDE",
             "right_specs": [
-              "Dinding sokongan maks",
-              "Khusus angkatan PR",
-              "Ketegaran gred kompit"
+              "Stiffer suede leather",
+              "10cm uniform width",
+              "Firmer wall under heavy load"
             ]
           }
         }
@@ -256,64 +256,64 @@
     {
       "id": "slide-04-specs",
       "image": "slides/04_specs.png",
-      "duration_sec": 3.0,
+      "duration_sec": 3.2,
       "layout": "spec_pills",
       "depth_layer": true,
       "auto_studio": false,
       "depth_config": {
-        "parallax_strength": 0.45,
+        "parallax_strength": 0.25,
         "light_sweep_angle": 28,
         "depth_text_opacity": 0.24,
         "cutout_feather": 1.5
       },
       "sfx": {
         "enter": "ui_tick",
-        "accent": "ui_tick",
-        "exit": "riser"
+        "accent": "none",
+        "exit": "none"
       },
       "copy": {
         "en_soft": {
-          "badge": "KEY SPECS",
-          "headline": "NO COMPROMISE ON SPEC.",
-          "depth_text": "SPEC",
+          "badge": "VERIFIED SPECS",
+          "headline": "COMPETITION & SIZING FACTS.",
+          "depth_text": "SPECS",
           "spec_pills": [
             "MAP Approved (IPF Local & GPA)",
-            "100% Genuine Stiff Cowhide + Suede",
-            "10cm Width · 10mm or 13mm",
-            "Tip: Measure Belt Waist, Not Jeans"
+            "Suede Leather · 10mm or 13mm",
+            "10cm Width · XS–XL (60–119cm)",
+            "Measure Relaxed at Belly Button"
           ]
         },
         "en_hard": {
-          "badge": "COMPETITION READY",
-          "headline": "BUILT TO LAST YEARS.",
-          "depth_text": "SPEC",
+          "badge": "VERIFIED SPECS",
+          "headline": "COMPETITION & SIZING FACTS.",
+          "depth_text": "SPECS",
           "spec_pills": [
             "MAP Approved (IPF Local & GPA)",
-            "100% Genuine Cowhide + Dual Suede",
-            "1-Second Quick-Release Lever",
-            "Sizes XS–XL · Measure Belt Waist"
+            "Suede Leather · 10mm or 13mm",
+            "10cm Width · XS–XL (60–119cm)",
+            "Measure Relaxed at Belly Button"
           ]
         },
         "bm_soft": {
-          "badge": "SPEK UTAMA",
-          "headline": "SPEK TANPA KOMPROMI.",
-          "depth_text": "SPEK",
+          "badge": "VERIFIED SPECS",
+          "headline": "COMPETITION & SIZING FACTS.",
+          "depth_text": "SPECS",
           "spec_pills": [
-            "Lulus MAP (IPF Lokal & GPA)",
-            "100% Kulit Lembu Asli + Suede",
-            "Lebar 10cm · Pilihan 10mm / 13mm",
-            "Tip: Ukur Pinggang Belt, Bukan Seluar"
+            "MAP Approved (IPF Local & GPA)",
+            "Suede Leather · 10mm or 13mm",
+            "10cm Width · XS–XL (60–119cm)",
+            "Measure Relaxed at Belly Button"
           ]
         },
         "bm_hard": {
-          "badge": "SEDIA KOMPETISI",
-          "headline": "TAHAN LASAK BERTAHUN.",
-          "depth_text": "SPEK",
+          "badge": "VERIFIED SPECS",
+          "headline": "COMPETITION & SIZING FACTS.",
+          "depth_text": "SPECS",
           "spec_pills": [
-            "Lulus MAP (IPF Lokal & GPA)",
-            "Kulit Lembu Asli + Suede Dua Sisi",
-            "Lever Buka-Tutup 1 Saat",
-            "Saiz XS–XL · Ukur Pinggang Belt"
+            "MAP Approved (IPF Local & GPA)",
+            "Suede Leather · 10mm or 13mm",
+            "10cm Width · XS–XL (60–119cm)",
+            "Measure Relaxed at Belly Button"
           ]
         }
       }
@@ -321,47 +321,45 @@
     {
       "id": "slide-05-outro",
       "image": "slides/05_outro.png",
-      "duration_sec": 2.6,
+      "duration_sec": 2.8,
       "layout": "outro",
       "depth_layer": true,
       "auto_studio": false,
       "depth_config": {
-        "parallax_strength": 0.45,
+        "parallax_strength": 0.25,
         "light_sweep_angle": 28,
         "depth_text_opacity": 0.24,
         "cutout_feather": 1.5
       },
       "sfx": {
-        "enter": "metallic_snap",
-        "accent": "chime",
+        "enter": "chime",
+        "accent": "none",
         "exit": "none"
       },
       "copy": {
         "en_soft": {
-          "headline": "10MM OR 13MM FOR YOUR NEXT PR?",
-          "subheadline": "Save this guide before picking your size.",
+          "headline": "SIZING BEFORE YOU ORDER.",
+          "subheadline": "Measure where the belt sits, not pants size. Between sizes? Pick smaller.",
           "depth_text": "ATLAS",
           "cta_label": "Save for sizing reference"
         },
         "en_hard": {
-          "headline": "LOCK IN YOUR NEXT PR.",
-          "subheadline": "Choose 10mm Red or 13mm Grey below.",
+          "headline": "SIZING BEFORE YOU ORDER.",
+          "subheadline": "Measure where the belt sits, not pants size. Between sizes? Pick smaller.",
           "depth_text": "ATLAS",
-          "cta_label": "Tap Yellow Basket to pick size",
-          "promo_pill": "MAP APPROVED · 10MM & 13MM"
+          "cta_label": "Save for sizing reference"
         },
         "bm_soft": {
-          "headline": "PILIH 10MM ATAU 13MM?",
-          "subheadline": "Simpan video ni sebelum pilih saiz.",
+          "headline": "SIZING BEFORE YOU ORDER.",
+          "subheadline": "Measure where the belt sits, not pants size. Between sizes? Pick smaller.",
           "depth_text": "ATLAS",
-          "cta_label": "Simpan untuk rujukan saiz"
+          "cta_label": "Save for sizing reference"
         },
         "bm_hard": {
-          "headline": "KUNCI PR SETERUSNYA.",
-          "subheadline": "Pilih 10mm Merah atau 13mm Kelabu.",
+          "headline": "SIZING BEFORE YOU ORDER.",
+          "subheadline": "Measure where the belt sits, not pants size. Between sizes? Pick smaller.",
           "depth_text": "ATLAS",
-          "cta_label": "Tekan Beg Kuning pilih saiz",
-          "promo_pill": "LULUS MAP · 10MM & 13MM"
+          "cta_label": "Save for sizing reference"
         }
       }
     }
