@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0",
+  "product_slug": "atlas-lever-belt",
+  "product_name": "Atlas Originals Lever Belt",
+  "render_mode": "draft",
+  "render_targets": ["all"],
+  "theme": "dark_blueprint",
+  "theme_overrides": {
+    "accent_color": "#E63946",
+    "card_opacity": 0.88
+  },
+  "motion_preset": "sleek_tech",
+  "closing_style": "seamless_loop",
+  "slides": [
+    {
+      "id": "slide-01-hero",
+      "image": "slides/01_hero.png",
+      "duration_sec": 3.0,
+      "layout": "hero_hook",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {
+        "enter": "sub_hit",
+        "accent": "metallic_snap",
+        "exit": "whoosh"
+      },
+      "copy": {
+        "en_soft": {
+          "badge": "POWERLIFTING SPEC",
+          "headline": "STOP BRACING WITH A SOFT BELT.",
+          "subheadline": "Why serious lifters switch to a 1-sec lever.",
+          "depth_text": "LOCKED IN"
+        },
+        "en_hard": {
+          "badge": "MAP APPROVED",
+          "headline": "1 SECOND TO LOCK. ZERO GIVE.",
+          "subheadline": "10mm Red vs 13mm Grey Suede Lever Belt.",
+          "depth_text": "LOCKED IN"
+        },
+        "bm_soft": {
+          "badge": "SPEK POWERLIFTING",
+          "headline": "BELT LEMBIK TAK CUKUP SUPPORT.",
+          "subheadline": "Ini sebab lifter pilih lever belt 10cm.",
+          "depth_text": "KUNCI PENUH"
+        },
+        "bm_hard": {
+          "badge": "LULUS MAP",
+          "headline": "LOCK 1 SAAT. SUPPORT PADU.",
+          "subheadline": "10mm Merah vs 13mm Kelabu Suede.",
+          "depth_text": "KUNCI PENUH"
+        }
+      }
+    },
+    {
+      "id": "slide-02-callouts",
+      "image": "slides/02_callouts.png",
+      "duration_sec": 3.2,
+      "layout": "callout_pointers",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {
+        "enter": "ui_tick",
+        "accent": "metallic_snap",
+        "exit": "whoosh"
+      },
+      "copy": {
+        "en_soft": {
+          "badge": "BUILT FOR HEAVY SETS",
+          "headline": "ENGINEERED TO HOLD YOUR CORE.",
+          "depth_text": "DETAIL",
+          "callouts": [
+            {
+              "zone": "top-left",
+              "label": "1-Sec Lever Lock",
+              "sublabel": "Same tightness every set"
+            },
+            {
+              "zone": "mid-left",
+              "label": "Cowhide + Suede",
+              "sublabel": "Stiff core, zero shirt slip"
+            },
+            {
+              "zone": "bottom-left",
+              "label": "10cm Uniform Width",
+              "sublabel": "Full 360° core wall"
+            }
+          ]
+        },
+        "en_hard": {
+          "badge": "PRO HARDWARE",
+          "headline": "FLIP. LOCK. LIFT HEAVIER.",
+          "depth_text": "DETAIL",
+          "callouts": [
+            {
+              "zone": "top-left",
+              "label": "1-Sec Lever Lock",
+              "sublabel": "Zero prong struggle"
+            },
+            {
+              "zone": "mid-left",
+              "label": "100% Stiff Cowhide",
+              "sublabel": "Dual-side suede grip"
+            },
+            {
+              "zone": "bottom-left",
+              "label": "10cm Comp Width",
+              "sublabel": "Built for squats & deads"
+            }
+          ]
+        },
+        "bm_soft": {
+          "badge": "BINAAN KUKUH",
+          "headline": "DIREKA UNTUK SET BERAT.",
+          "depth_text": "KUALITI",
+          "callouts": [
+            {
+              "zone": "top-left",
+              "label": "Lever 1 Saat",
+              "sublabel": "Ketat sekata tiap set"
+            },
+            {
+              "zone": "mid-left",
+              "label": "Kulit Lembu + Suede",
+              "sublabel": "Keras & tak licin"
+            },
+            {
+              "zone": "bottom-left",
+              "label": "Lebar Sekata 10cm",
+              "sublabel": "Support pinggang 360°"
+            }
+          ]
+        },
+        "bm_hard": {
+          "badge": "SPEK KOMPETISI",
+          "headline": "KLIK. KUNCI. ANGKAT PADU.",
+          "depth_text": "KUALITI",
+          "callouts": [
+            {
+              "zone": "top-left",
+              "label": "Lever Pantas 1 Saat",
+              "sublabel": "Tak payah tarik buckle"
+            },
+            {
+              "zone": "mid-left",
+              "label": "100% Kulit Asli",
+              "sublabel": "Lapisan suede dua sisi"
+            },
+            {
+              "zone": "bottom-left",
+              "label": "Lebar 10cm Standard",
+              "sublabel": "Stabil untuk squat & deadlift"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "slide-03-compare",
+      "image": "slides/03_compare.png",
+      "duration_sec": 3.4,
+      "layout": "comparison_split",
+      "depth_layer": false,
+      "auto_studio": false,
+      "sfx": {
+        "enter": "whoosh",
+        "accent": "ui_tick",
+        "exit": "whoosh"
+      },
+      "copy": {
+        "en_soft": {
+          "badge": "CHOOSE YOUR THICKNESS",
+          "headline": "10MM VS 13MM SUEDE",
+          "comparison": {
+            "left_title": "10MM RED SUEDE",
+            "left_specs": [
+              "Faster break-in",
+              "Versatile SBD fit",
+              "Daily training pick"
+            ],
+            "right_title": "13MM GREY SUEDE",
+            "right_specs": [
+              "Maximum stiff wall",
+              "Zero flex on maxes",
+              "Heavy squat & deadlift"
+            ]
+          }
+        },
+        "en_hard": {
+          "badge": "2 PRO OPTIONS",
+          "headline": "PICK YOUR SUPPORT LEVEL.",
+          "comparison": {
+            "left_title": "10MM RED SUEDE",
+            "left_specs": [
+              "Quick break-in",
+              "All-round SBD",
+              "Snug & responsive"
+            ],
+            "right_title": "13MM GREY SUEDE",
+            "right_specs": [
+              "Max core rigidity",
+              "Built for heavy PRs",
+              "Competition-grade wall"
+            ]
+          }
+        },
+        "bm_soft": {
+          "badge": "PILIH KETEBALAN",
+          "headline": "10MM VS 13MM SUEDE",
+          "comparison": {
+            "left_title": "10MM MERAH",
+            "left_specs": [
+              "Cepat selesa dipakai",
+              "Sesuai semua SBD",
+              "Terbaik latihan harian"
+            ],
+            "right_title": "13MM KELABU",
+            "right_specs": [
+              "Paling keras & kukuh",
+              "Tak melentur bila berat",
+              "Squat & deadlift maksimum"
+            ]
+          }
+        },
+        "bm_hard": {
+          "badge": "2 PILIHAN PRO",
+          "headline": "PILIH TAHAP SUPPORT ANDA.",
+          "comparison": {
+            "left_title": "10MM MERAH",
+            "left_specs": [
+              "Break-in pantas",
+              "Fleksibel & padu",
+              "Daily driver SBD"
+            ],
+            "right_title": "13MM KELABU",
+            "right_specs": [
+              "Dinding sokongan maks",
+              "Khusus angkatan PR",
+              "Ketegaran gred kompit"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "slide-04-specs",
+      "image": "slides/04_specs.png",
+      "duration_sec": 3.0,
+      "layout": "spec_pills",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {
+        "enter": "ui_tick",
+        "accent": "ui_tick",
+        "exit": "riser"
+      },
+      "copy": {
+        "en_soft": {
+          "badge": "KEY SPECS",
+          "headline": "NO COMPROMISE ON SPEC.",
+          "depth_text": "SPEC",
+          "spec_pills": [
+            "MAP Approved (IPF Local & GPA)",
+            "100% Genuine Stiff Cowhide + Suede",
+            "10cm Width · 10mm or 13mm",
+            "Tip: Measure Belt Waist, Not Jeans"
+          ]
+        },
+        "en_hard": {
+          "badge": "COMPETITION READY",
+          "headline": "BUILT TO LAST YEARS.",
+          "depth_text": "SPEC",
+          "spec_pills": [
+            "MAP Approved (IPF Local & GPA)",
+            "100% Genuine Cowhide + Dual Suede",
+            "1-Second Quick-Release Lever",
+            "Sizes XS–XL · Measure Belt Waist"
+          ]
+        },
+        "bm_soft": {
+          "badge": "SPEK UTAMA",
+          "headline": "SPEK TANPA KOMPROMI.",
+          "depth_text": "SPEK",
+          "spec_pills": [
+            "Lulus MAP (IPF Lokal & GPA)",
+            "100% Kulit Lembu Asli + Suede",
+            "Lebar 10cm · Pilihan 10mm / 13mm",
+            "Tip: Ukur Pinggang Belt, Bukan Seluar"
+          ]
+        },
+        "bm_hard": {
+          "badge": "SEDIA KOMPETISI",
+          "headline": "TAHAN LASAK BERTAHUN.",
+          "depth_text": "SPEK",
+          "spec_pills": [
+            "Lulus MAP (IPF Lokal & GPA)",
+            "Kulit Lembu Asli + Suede Dua Sisi",
+            "Lever Buka-Tutup 1 Saat",
+            "Saiz XS–XL · Ukur Pinggang Belt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "slide-05-outro",
+      "image": "slides/05_outro.png",
+      "duration_sec": 2.6,
+      "layout": "outro",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {
+        "enter": "metallic_snap",
+        "accent": "chime",
+        "exit": "none"
+      },
+      "copy": {
+        "en_soft": {
+          "headline": "10MM OR 13MM FOR YOUR NEXT PR?",
+          "subheadline": "Save this guide before picking your size.",
+          "depth_text": "ATLAS",
+          "cta_label": "Save for sizing reference"
+        },
+        "en_hard": {
+          "headline": "LOCK IN YOUR NEXT PR.",
+          "subheadline": "Choose 10mm Red or 13mm Grey below.",
+          "depth_text": "ATLAS",
+          "cta_label": "Tap Yellow Basket to pick size",
+          "promo_pill": "MAP APPROVED · 10MM & 13MM"
+        },
+        "bm_soft": {
+          "headline": "PILIH 10MM ATAU 13MM?",
+          "subheadline": "Simpan video ni sebelum pilih saiz.",
+          "depth_text": "ATLAS",
+          "cta_label": "Simpan untuk rujukan saiz"
+        },
+        "bm_hard": {
+          "headline": "KUNCI PR SETERUSNYA.",
+          "subheadline": "Pilih 10mm Merah atau 13mm Kelabu.",
+          "depth_text": "ATLAS",
+          "cta_label": "Tekan Beg Kuning pilih saiz",
+          "promo_pill": "LULUS MAP · 10MM & 13MM"
+        }
+      }
+    }
+  ]
+}
