@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.0",
+  "product_slug": "example-product-slug",
+  "product_name": "Example Product Name",
+  "render_mode": "draft",
+  "render_targets": ["all"],
+  "theme": "dark_blueprint",
+  "motion_preset": "sleek_tech",
+  "closing_style": "seamless_loop",
+  "slides": [
+    {
+      "id": "slide-01-hero",
+      "image": "slides/01-hero.png",
+      "duration_sec": 2.8,
+      "layout": "hero_hook",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {
+        "enter": "sub_hit",
+        "accent": "none",
+        "exit": "whoosh"
+      },
+      "copy": {
+        "en_soft": {
+          "badge": "CLOSER LOOK",
+          "headline": "BUILT FOR DAILY USE.",
+          "subheadline": "Clean finish. Solid feel in hand.",
+          "depth_text": "ESSENTIAL"
+        },
+        "en_hard": {
+          "badge": "BACK IN STOCK",
+          "headline": "UPGRADE YOUR EVERYDAY GEAR.",
+          "subheadline": "Better build quality from day one.",
+          "depth_text": "UPGRADE"
+        },
+        "bm_soft": {
+          "badge": "LIHAT DEKAT",
+          "headline": "DIREKA UNTUK KEGUNAAN HARIAN.",
+          "subheadline": "Kemasan kemas. Rasa kukuh di tangan.",
+          "depth_text": "PILIHAN"
+        },
+        "bm_hard": {
+          "badge": "STOK KEMBALI",
+          "headline": "NAIK TARAF BARANG HARIAN ANDA.",
+          "subheadline": "Kualiti binaan lebih mantap dari hari pertama.",
+          "depth_text": "MANTAP"
+        }
+      }
+    },
+    {
+      "id": "slide-02-callouts",
+      "image": "slides/02-callouts.png",
+      "duration_sec": 3.0,
+      "layout": "callout_pointers",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {
+        "enter": "metallic_snap",
+        "accent": "ui_tick",
+        "exit": "whoosh"
+      },
+      "copy": {
+        "en_soft": {
+          "badge": "KEY DETAILS",
+          "headline": "EVERY PART CONSIDERED",
+          "depth_text": "DETAIL",
+          "callouts": [
+            {
+              "zone": "top-left",
+              "label": "PRIMARY MATERIAL",
+              "sublabel": "Durable textured surface"
+            },
+            {
+              "zone": "bottom-right",
+              "label": "PRECISION FINISH",
+              "sublabel": "Clean edges and tight fit"
+            }
+          ]
+        },
+        "en_hard": {
+          "badge": "NO SHORTCUTS",
+          "headline": "BUILT TO OUTLAST CHEAP COPIES",
+          "depth_text": "QUALITY",
+          "callouts": [
+            {
+              "zone": "top-left",
+              "label": "HEAVY-DUTY BUILD",
+              "sublabel": "Made for repeat daily wear"
+            },
+            {
+              "zone": "bottom-right",
+              "label": "LOCKED HARDWARE",
+              "sublabel": "Zero wobble over time"
+            }
+          ]
+        },
+        "bm_soft": {
+          "badge": "BUTIRAN UTAMA",
+          "headline": "SETIAP BAHAGIAN DITELITI",
+          "depth_text": "BUTIRAN",
+          "callouts": [
+            {
+              "zone": "top-left",
+              "label": "BAHAN UTAMA",
+              "sublabel": "Permukaan tahan lasak"
+            },
+            {
+              "zone": "bottom-right",
+              "label": "KEMASAN TEPAT",
+              "sublabel": "Sisi kemas dan padan rapat"
+            }
+          ]
+        },
+        "bm_hard": {
+          "badge": "TIADA KOMPROMI",
+          "headline": "LEBIH TAHAN DARI VERSI BIASA",
+          "depth_text": "KUALITI",
+          "callouts": [
+            {
+              "zone": "top-left",
+              "label": "BINAAN LASAK",
+              "sublabel": "Sesuai untuk guna setiap hari"
+            },
+            {
+              "zone": "bottom-right",
+              "label": "PERKAKASAN KUKUH",
+              "sublabel": "Tidak mudah longgar"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "slide-03-comparison",
+      "image": "slides/03-comparison.png",
+      "duration_sec": 3.2,
+      "layout": "comparison_split",
+      "depth_layer": false,
+      "auto_studio": false,
+      "sfx": {
+        "enter": "sub_hit",
+        "accent": "ui_tick",
+        "exit": "whoosh"
+      },
+      "copy": {
+        "en_soft": {
+          "badge": "SIDE BY SIDE",
+          "headline": "WHY THE DIFFERENCE SHOWS",
+          "depth_text": "COMPARE",
+          "comparison": {
+            "left_title": "STANDARD",
+            "left_specs": [
+              "Thin outer shell",
+              "Loose tolerances",
+              "Wears out quickly"
+            ],
+            "right_title": "THIS MODEL",
+            "right_specs": [
+              "Reinforced body",
+              "Precision fit",
+              "Consistent daily performance"
+            ]
+          }
+        },
+        "en_hard": {
+          "badge": "STOP REPLACING",
+          "headline": "BUY ONCE. USE LONGER.",
+          "depth_text": "VS",
+          "comparison": {
+            "left_title": "GENERIC",
+            "left_specs": [
+              "Floppy structure",
+              "Inconsistent sizing",
+              "Needs frequent replacement"
+            ],
+            "right_title": "PRO SPEC",
+            "right_specs": [
+              "Rigid supportive frame",
+              "Verified measurements",
+              "Built for long-term value"
+            ]
+          }
+        },
+        "bm_soft": {
+          "badge": "PERBANDINGAN",
+          "headline": "BEZA KUALITI YANG JELAS",
+          "depth_text": "BANDING",
+          "comparison": {
+            "left_title": "BIASA",
+            "left_specs": [
+              "Lapisan luar nipis",
+              "Sambungan kurang kemas",
+              "Cepat rosak"
+            ],
+            "right_title": "MODEL INI",
+            "right_specs": [
+              "Badan diperkukuh",
+              "Padanan tepat",
+              "Prestasi harian konsisten"
+            ]
+          }
+        },
+        "bm_hard": {
+          "badge": "JIMAT JANGKA PANJANG",
+          "headline": "BELI SEKALI. GUNA LAMA.",
+          "depth_text": "VS",
+          "comparison": {
+            "left_title": "MURAH BIASA",
+            "left_specs": [
+              "Struktur cepat lembik",
+              "Saiz kurang konsisten",
+              "Kena tukar berkali-kali"
+            ],
+            "right_title": "SPESIFIKASI PRO",
+            "right_specs": [
+              "Rangka kukuh dan stabil",
+              "Ukuran tepat disahkan",
+              "Berbaloi untuk kegunaan lama"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "slide-04-specs",
+      "image": "slides/04-specs.png",
+      "duration_sec": 3.0,
+      "layout": "spec_pills",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.4,
+        "light_sweep_angle": 24,
+        "depth_text_opacity": 0.22,
+        "cutout_feather": 1.5
+      },
+      "sfx": {
+        "enter": "ui_tick",
+        "accent": "metallic_snap",
+        "exit": "whoosh"
+      },
+      "copy": {
+        "en_soft": {
+          "badge": "QUICK SPECS",
+          "headline": "WHAT YOU GET",
+          "depth_text": "SPECS",
+          "spec_pills": [
+            "Compact everyday footprint",
+            "Weather-resistant finish",
+            "Ready out of the box",
+            "Multiple size options"
+          ]
+        },
+        "en_hard": {
+          "badge": "CHECKLIST",
+          "headline": "EVERY BOX TICKED",
+          "depth_text": "READY",
+          "spec_pills": [
+            "Reinforced build quality",
+            "Zero setup hassle",
+            "Fast local dispatch",
+            "Ready stock available"
+          ]
+        },
+        "bm_soft": {
+          "badge": "SPESIFIKASI RINGKAS",
+          "headline": "APA YANG ANDA DAPAT",
+          "depth_text": "SPESIFIKASI",
+          "spec_pills": [
+            "Saiz kompak untuk harian",
+            "Kemasan tahan lasak",
+            "Sedia guna terus",
+            "Pelbagai pilihan saiz"
+          ]
+        },
+        "bm_hard": {
+          "badge": "SENARAI SEMAK",
+          "headline": "SEMUA KEPERLUAN LENGKAP",
+          "depth_text": "SEDIA",
+          "spec_pills": [
+            "Kualiti binaan diperkukuh",
+            "Mudah terus digunakan",
+            "Penghantaran pantas",
+            "Stok sedia ada"
+          ]
+        }
+      }
+    },
+    {
+      "id": "slide-05-outro",
+      "image": "slides/05-outro.png",
+      "duration_sec": 2.8,
+      "layout": "outro",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {
+        "enter": "riser",
+        "accent": "chime",
+        "exit": "none"
+      },
+      "copy": {
+        "en_soft": {
+          "badge": "FULL DETAILS",
+          "headline": "CHECK SPECS & OPTIONS",
+          "subheadline": "See sizing and variants below",
+          "depth_text": "EXPLORE",
+          "cta_label": "View full product details"
+        },
+        "en_hard": {
+          "badge": "READY STOCK",
+          "headline": "ORDER YOURS TODAY",
+          "subheadline": "Fast shipping while stock lasts",
+          "depth_text": "SHOP NOW",
+          "cta_label": "Tap Yellow Basket",
+          "promo_pill": "LIMITED BATCH AVAILABLE"
+        },
+        "bm_soft": {
+          "badge": "MAKLUMAT PENUH",
+          "headline": "SEMAK SPESIFIKASI & PILIHAN",
+          "subheadline": "Lihat saiz dan variasi di bawah",
+          "depth_text": "LIHAT",
+          "cta_label": "Lihat butiran penuh produk"
+        },
+        "bm_hard": {
+          "badge": "STOK SEDIA",
+          "headline": "TEMPAH HARI INI",
+          "subheadline": "Penghantaran pantas selagi stok masih ada",
+          "depth_text": "BELI",
+          "cta_label": "Tekan Beg Kuning",
+          "promo_pill": "STOK TERHAD"
+        }
+      }
+    }
+  ]
+}
