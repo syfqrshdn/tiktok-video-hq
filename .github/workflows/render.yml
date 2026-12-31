@@ -1,0 +1,41 @@
+name: Render Product Videos
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "products/**"
+  workflow_dispatch:
+    inputs:
+      product_slug:
+        description: "Product folder slug under products/ (leave blank to auto-detect from git diff)"
+        required: false
+        type: string
+        default: ""
+      render_mode_override:
+        description: "Optional render mode override (leave blank to use project.json)"
+        required: false
+        type: choice
+        default: ""
+        options:
+          - ""
+          - draft
+          - final
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    uses: syfqrshdn/video-studio-engine/.github/workflows/render-product.yml@v1
+    with:
+      product_slug: ${{ inputs.product_slug }}
+      render_mode_override: ${{ inputs.render_mode_override }}
+      engine_ref: "v1"
+    secrets: inherit

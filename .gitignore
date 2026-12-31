@@ -1,0 +1,21 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Caches & dependencies
+.cache/
+node_modules/
+
+# Rendered video/audio binaries (never commit to git; distributed via GitHub Releases)
+*.mp4
+*.mov
+*.wav
+
+# Temporary & scratch files
+*.tmp
+*.temp
+*.log
+*.swp
+*~
+out/
+tmp/
