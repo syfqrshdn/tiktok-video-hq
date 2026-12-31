@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "product_slug": "atlas-lever-belt",
   "product_name": "Atlas Originals Lever Belt",
-  "render_mode": "draft",
+  "render_mode": "final",
   "render_targets": [
     "en_soft"
   ],
   "theme": "dark_blueprint",
   "theme_overrides": {
-    "accent_color": "#C1121F",
+    "accent_color": "#E63946",
     "card_opacity": 0.88
   },
   "motion_preset": "clean_camera",
@@ -90,13 +90,13 @@
             },
             {
               "zone": "mid-left",
-              "label": "QUICK-LOCK LEVER",
-              "sublabel": "Same tightness every set"
+              "label": "10CM UNIFORM WIDTH",
+              "sublabel": "Even lower back support"
             },
             {
               "zone": "bottom-left",
-              "label": "10CM UNIFORM WIDTH",
-              "sublabel": "Even lower back support"
+              "label": "QUICK-LOCK LEVER",
+              "sublabel": "Same tightness every set"
             }
           ]
         },
@@ -112,13 +112,13 @@
             },
             {
               "zone": "mid-left",
-              "label": "QUICK-LOCK LEVER",
-              "sublabel": "Same tightness every set"
+              "label": "10CM UNIFORM WIDTH",
+              "sublabel": "Even lower back support"
             },
             {
               "zone": "bottom-left",
-              "label": "10CM UNIFORM WIDTH",
-              "sublabel": "Even lower back support"
+              "label": "QUICK-LOCK LEVER",
+              "sublabel": "Same tightness every set"
             }
           ]
         },
@@ -134,13 +134,13 @@
             },
             {
               "zone": "mid-left",
-              "label": "QUICK-LOCK LEVER",
-              "sublabel": "Same tightness every set"
+              "label": "10CM UNIFORM WIDTH",
+              "sublabel": "Even lower back support"
             },
             {
               "zone": "bottom-left",
-              "label": "10CM UNIFORM WIDTH",
-              "sublabel": "Even lower back support"
+              "label": "QUICK-LOCK LEVER",
+              "sublabel": "Same tightness every set"
             }
           ]
         },
@@ -156,13 +156,13 @@
             },
             {
               "zone": "mid-left",
-              "label": "QUICK-LOCK LEVER",
-              "sublabel": "Same tightness every set"
+              "label": "10CM UNIFORM WIDTH",
+              "sublabel": "Even lower back support"
             },
             {
               "zone": "bottom-left",
-              "label": "10CM UNIFORM WIDTH",
-              "sublabel": "Even lower back support"
+              "label": "QUICK-LOCK LEVER",
+              "sublabel": "Same tightness every set"
             }
           ]
         }
