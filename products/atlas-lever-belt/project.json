@@ -9,17 +9,17 @@
   "theme": "dark_blueprint",
   "theme_overrides": {
     "accent_color": "#C1121F",
-    "card_opacity": 0.86
+    "card_opacity": 0.88
   },
   "motion_preset": "clean_camera",
-  "closing_style": "seamless_loop",
+  "closing_style": "angle_aware",
   "slides": [
     {
       "id": "slide-01-hero",
       "image": "slides/01_hero.png",
-      "duration_sec": 3,
+      "duration_sec": 3.0,
       "layout": "hero_hook",
-      "depth_layer": true,
+      "depth_layer": false,
       "auto_studio": false,
       "depth_config": {
         "parallax_strength": 0.25,
@@ -34,28 +34,28 @@
       },
       "copy": {
         "en_soft": {
-          "headline": "10MM OR 13MM LEVER BELT?",
-          "subheadline": "Lower back support for squats, overhead presses & deadlifts.",
-          "depth_text": "10CM",
-          "badge": "ATLAS ORIGINALS"
+          "badge": "ATLAS ORIGINALS",
+          "headline": "ONE FLIP. SOLID BRACE.",
+          "subheadline": "10cm suede leather lever belt for squats, presses & deadlifts.",
+          "depth_text": ""
         },
         "en_hard": {
-          "headline": "10MM OR 13MM LEVER BELT?",
-          "subheadline": "Lower back support for squats, overhead presses & deadlifts.",
-          "depth_text": "10CM",
-          "badge": "ATLAS ORIGINALS"
+          "badge": "ATLAS ORIGINALS",
+          "headline": "ONE FLIP. SOLID BRACE.",
+          "subheadline": "10cm suede leather lever belt for squats, presses & deadlifts.",
+          "depth_text": ""
         },
         "bm_soft": {
-          "headline": "10MM OR 13MM LEVER BELT?",
-          "subheadline": "Lower back support for squats, overhead presses & deadlifts.",
-          "depth_text": "10CM",
-          "badge": "ATLAS ORIGINALS"
+          "badge": "ATLAS ORIGINALS",
+          "headline": "ONE FLIP. SOLID BRACE.",
+          "subheadline": "10cm suede leather lever belt for squats, presses & deadlifts.",
+          "depth_text": ""
         },
         "bm_hard": {
-          "headline": "10MM OR 13MM LEVER BELT?",
-          "subheadline": "Lower back support for squats, overhead presses & deadlifts.",
-          "depth_text": "10CM",
-          "badge": "ATLAS ORIGINALS"
+          "badge": "ATLAS ORIGINALS",
+          "headline": "ONE FLIP. SOLID BRACE.",
+          "subheadline": "10cm suede leather lever belt for squats, presses & deadlifts.",
+          "depth_text": ""
         }
       }
     },
@@ -64,7 +64,7 @@
       "image": "slides/02_callouts.png",
       "duration_sec": 3.2,
       "layout": "callout_pointers",
-      "depth_layer": true,
+      "depth_layer": false,
       "auto_studio": false,
       "depth_config": {
         "parallax_strength": 0.25,
@@ -73,95 +73,95 @@
         "cutout_feather": 1.5
       },
       "sfx": {
-        "enter": "metallic_snap",
+        "enter": "none",
         "accent": "ui_tick",
         "exit": "none"
       },
       "copy": {
         "en_soft": {
-          "headline": "CONSISTENT BRACE, EVERY SET.",
-          "depth_text": "LEVER",
           "badge": "BUILD & FIT",
+          "headline": "CONSISTENT BRACE, EVERY SET.",
+          "depth_text": "",
           "callouts": [
             {
               "zone": "top-left",
-              "label": "Quick-Lock Lever",
-              "sublabel": "Same tightness each set"
+              "label": "SUEDE LEATHER",
+              "sublabel": "Grippy lining, 10mm or 13mm"
             },
             {
               "zone": "mid-left",
-              "label": "Suede Leather",
-              "sublabel": "10mm or 13mm thickness"
+              "label": "QUICK-LOCK LEVER",
+              "sublabel": "Same tightness every set"
             },
             {
               "zone": "bottom-left",
-              "label": "10cm Width",
+              "label": "10CM UNIFORM WIDTH",
               "sublabel": "Even lower back support"
             }
           ]
         },
         "en_hard": {
-          "headline": "CONSISTENT BRACE, EVERY SET.",
-          "depth_text": "LEVER",
           "badge": "BUILD & FIT",
+          "headline": "CONSISTENT BRACE, EVERY SET.",
+          "depth_text": "",
           "callouts": [
             {
               "zone": "top-left",
-              "label": "Quick-Lock Lever",
-              "sublabel": "Same tightness each set"
+              "label": "SUEDE LEATHER",
+              "sublabel": "Grippy lining, 10mm or 13mm"
             },
             {
               "zone": "mid-left",
-              "label": "Suede Leather",
-              "sublabel": "10mm or 13mm thickness"
+              "label": "QUICK-LOCK LEVER",
+              "sublabel": "Same tightness every set"
             },
             {
               "zone": "bottom-left",
-              "label": "10cm Width",
+              "label": "10CM UNIFORM WIDTH",
               "sublabel": "Even lower back support"
             }
           ]
         },
         "bm_soft": {
-          "headline": "CONSISTENT BRACE, EVERY SET.",
-          "depth_text": "LEVER",
           "badge": "BUILD & FIT",
+          "headline": "CONSISTENT BRACE, EVERY SET.",
+          "depth_text": "",
           "callouts": [
             {
               "zone": "top-left",
-              "label": "Quick-Lock Lever",
-              "sublabel": "Same tightness each set"
+              "label": "SUEDE LEATHER",
+              "sublabel": "Grippy lining, 10mm or 13mm"
             },
             {
               "zone": "mid-left",
-              "label": "Suede Leather",
-              "sublabel": "10mm or 13mm thickness"
+              "label": "QUICK-LOCK LEVER",
+              "sublabel": "Same tightness every set"
             },
             {
               "zone": "bottom-left",
-              "label": "10cm Width",
+              "label": "10CM UNIFORM WIDTH",
               "sublabel": "Even lower back support"
             }
           ]
         },
         "bm_hard": {
-          "headline": "CONSISTENT BRACE, EVERY SET.",
-          "depth_text": "LEVER",
           "badge": "BUILD & FIT",
+          "headline": "CONSISTENT BRACE, EVERY SET.",
+          "depth_text": "",
           "callouts": [
             {
               "zone": "top-left",
-              "label": "Quick-Lock Lever",
-              "sublabel": "Same tightness each set"
+              "label": "SUEDE LEATHER",
+              "sublabel": "Grippy lining, 10mm or 13mm"
             },
             {
               "zone": "mid-left",
-              "label": "Suede Leather",
-              "sublabel": "10mm or 13mm thickness"
+              "label": "QUICK-LOCK LEVER",
+              "sublabel": "Same tightness every set"
             },
             {
               "zone": "bottom-left",
-              "label": "10cm Width",
+              "label": "10CM UNIFORM WIDTH",
               "sublabel": "Even lower back support"
             }
           ]
@@ -182,80 +182,84 @@
         "cutout_feather": 1.5
       },
       "sfx": {
-        "enter": "whoosh",
+        "enter": "none",
         "accent": "ui_tick",
         "exit": "none"
       },
       "copy": {
         "en_soft": {
-          "headline": "PICKING 10MM VS 13MM.",
-          "badge": "TWO THICKNESS OPTIONS",
+          "badge": "PREFERENCE & COMFORT",
+          "headline": "10MM VS 13MM SUEDE.",
+          "depth_text": "",
           "comparison": {
             "left_title": "10MM · RED SUEDE",
             "left_specs": [
-              "Easier break-in",
-              "10cm uniform width",
-              "Daily training support"
+              "Built for regular training",
+              "Easier break-in & flex",
+              "Comfort-first feel"
             ],
             "right_title": "13MM · GREY SUEDE",
             "right_specs": [
+              "Built for regular training",
               "Stiffer suede leather",
-              "10cm uniform width",
-              "Firmer wall under heavy load"
+              "Firmer wall feel"
             ]
           }
         },
         "en_hard": {
-          "headline": "PICKING 10MM VS 13MM.",
-          "badge": "TWO THICKNESS OPTIONS",
+          "badge": "PREFERENCE & COMFORT",
+          "headline": "10MM VS 13MM SUEDE.",
+          "depth_text": "",
           "comparison": {
             "left_title": "10MM · RED SUEDE",
             "left_specs": [
-              "Easier break-in",
-              "10cm uniform width",
-              "Daily training support"
+              "Built for regular training",
+              "Easier break-in & flex",
+              "Comfort-first feel"
             ],
             "right_title": "13MM · GREY SUEDE",
             "right_specs": [
+              "Built for regular training",
               "Stiffer suede leather",
-              "10cm uniform width",
-              "Firmer wall under heavy load"
+              "Firmer wall feel"
             ]
           }
         },
         "bm_soft": {
-          "headline": "PICKING 10MM VS 13MM.",
-          "badge": "TWO THICKNESS OPTIONS",
+          "badge": "PREFERENCE & COMFORT",
+          "headline": "10MM VS 13MM SUEDE.",
+          "depth_text": "",
           "comparison": {
             "left_title": "10MM · RED SUEDE",
             "left_specs": [
-              "Easier break-in",
-              "10cm uniform width",
-              "Daily training support"
+              "Built for regular training",
+              "Easier break-in & flex",
+              "Comfort-first feel"
             ],
             "right_title": "13MM · GREY SUEDE",
             "right_specs": [
+              "Built for regular training",
               "Stiffer suede leather",
-              "10cm uniform width",
-              "Firmer wall under heavy load"
+              "Firmer wall feel"
             ]
           }
         },
         "bm_hard": {
-          "headline": "PICKING 10MM VS 13MM.",
-          "badge": "TWO THICKNESS OPTIONS",
+          "badge": "PREFERENCE & COMFORT",
+          "headline": "10MM VS 13MM SUEDE.",
+          "depth_text": "",
           "comparison": {
             "left_title": "10MM · RED SUEDE",
             "left_specs": [
-              "Easier break-in",
-              "10cm uniform width",
-              "Daily training support"
+              "Built for regular training",
+              "Easier break-in & flex",
+              "Comfort-first feel"
             ],
             "right_title": "13MM · GREY SUEDE",
             "right_specs": [
+              "Built for regular training",
               "Stiffer suede leather",
-              "10cm uniform width",
-              "Firmer wall under heavy load"
+              "Firmer wall feel"
             ]
           }
         }
@@ -266,7 +270,7 @@
       "image": "slides/04_specs.png",
       "duration_sec": 3.2,
       "layout": "spec_pills",
-      "depth_layer": true,
+      "depth_layer": false,
       "auto_studio": false,
       "depth_config": {
         "parallax_strength": 0.25,
@@ -275,53 +279,53 @@
         "cutout_feather": 1.5
       },
       "sfx": {
-        "enter": "ui_tick",
+        "enter": "none",
         "accent": "none",
         "exit": "none"
       },
       "copy": {
         "en_soft": {
-          "headline": "COMPETITION & SIZING FACTS.",
-          "depth_text": "SPECS",
           "badge": "VERIFIED SPECS",
+          "headline": "BUILT TO COMPETE.",
+          "depth_text": "",
           "spec_pills": [
+            "Complies with Competition Standards",
             "MAP Approved (IPF Local & GPA)",
             "Suede Leather · 10mm or 13mm",
-            "10cm Width · XS–XL (60–119cm)",
-            "Measure Relaxed at Belly Button"
+            "10cm Width · XS–XL (60–119cm)"
           ]
         },
         "en_hard": {
-          "headline": "COMPETITION & SIZING FACTS.",
-          "depth_text": "SPECS",
           "badge": "VERIFIED SPECS",
+          "headline": "BUILT TO COMPETE.",
+          "depth_text": "",
           "spec_pills": [
+            "Complies with Competition Standards",
             "MAP Approved (IPF Local & GPA)",
             "Suede Leather · 10mm or 13mm",
-            "10cm Width · XS–XL (60–119cm)",
-            "Measure Relaxed at Belly Button"
+            "10cm Width · XS–XL (60–119cm)"
           ]
         },
         "bm_soft": {
-          "headline": "COMPETITION & SIZING FACTS.",
-          "depth_text": "SPECS",
           "badge": "VERIFIED SPECS",
+          "headline": "BUILT TO COMPETE.",
+          "depth_text": "",
           "spec_pills": [
+            "Complies with Competition Standards",
             "MAP Approved (IPF Local & GPA)",
             "Suede Leather · 10mm or 13mm",
-            "10cm Width · XS–XL (60–119cm)",
-            "Measure Relaxed at Belly Button"
+            "10cm Width · XS–XL (60–119cm)"
           ]
         },
         "bm_hard": {
-          "headline": "COMPETITION & SIZING FACTS.",
-          "depth_text": "SPECS",
           "badge": "VERIFIED SPECS",
+          "headline": "BUILT TO COMPETE.",
+          "depth_text": "",
           "spec_pills": [
+            "Complies with Competition Standards",
             "MAP Approved (IPF Local & GPA)",
             "Suede Leather · 10mm or 13mm",
-            "10cm Width · XS–XL (60–119cm)",
-            "Measure Relaxed at Belly Button"
+            "10cm Width · XS–XL (60–119cm)"
           ]
         }
       }
@@ -331,7 +335,7 @@
       "image": "slides/05_outro.png",
       "duration_sec": 2.8,
       "layout": "outro",
-      "depth_layer": true,
+      "depth_layer": false,
       "auto_studio": false,
       "depth_config": {
         "parallax_strength": 0.25,
@@ -340,34 +344,34 @@
         "cutout_feather": 1.5
       },
       "sfx": {
-        "enter": "chime",
+        "enter": "none",
         "accent": "none",
         "exit": "none"
       },
       "copy": {
         "en_soft": {
-          "headline": "SIZING BEFORE YOU ORDER.",
-          "subheadline": "Measure where the belt sits, not pants size. Between sizes? Pick smaller.",
-          "depth_text": "ATLAS",
-          "cta_label": "Save for sizing reference"
+          "headline": "REFER TO SIZING BEFORE ORDERING.",
+          "subheadline": "Measure relaxed at belly button, not pants size. Between sizes? Pick smaller.",
+          "depth_text": "",
+          "cta_label": ""
         },
         "en_hard": {
-          "headline": "SIZING BEFORE YOU ORDER.",
-          "subheadline": "Measure where the belt sits, not pants size. Between sizes? Pick smaller.",
-          "depth_text": "ATLAS",
-          "cta_label": "Save for sizing reference"
+          "headline": "REFER TO SIZING BEFORE ORDERING.",
+          "subheadline": "Measure relaxed at belly button, not pants size. Between sizes? Pick smaller.",
+          "depth_text": "",
+          "cta_label": ""
         },
         "bm_soft": {
-          "headline": "SIZING BEFORE YOU ORDER.",
-          "subheadline": "Measure where the belt sits, not pants size. Between sizes? Pick smaller.",
-          "depth_text": "ATLAS",
-          "cta_label": "Save for sizing reference"
+          "headline": "REFER TO SIZING BEFORE ORDERING.",
+          "subheadline": "Measure relaxed at belly button, not pants size. Between sizes? Pick smaller.",
+          "depth_text": "",
+          "cta_label": ""
         },
         "bm_hard": {
-          "headline": "SIZING BEFORE YOU ORDER.",
-          "subheadline": "Measure where the belt sits, not pants size. Between sizes? Pick smaller.",
-          "depth_text": "ATLAS",
-          "cta_label": "Save for sizing reference"
+          "headline": "REFER TO SIZING BEFORE ORDERING.",
+          "subheadline": "Measure relaxed at belly button, not pants size. Between sizes? Pick smaller.",
+          "depth_text": "",
+          "cta_label": ""
         }
       }
     }
