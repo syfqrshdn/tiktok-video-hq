@@ -14,52 +14,49 @@
       "id": "slide-01-hero",
       "type": "stage_3d",
       "layout": "stage_3d",
-      "image": "../photos/IMG_3720.png",
+      "image": "../photos/sheet-master.jpg.JPEG",
+      "crop": [0.0, 0.0, 0.333, 0.5],
       "duration_sec": 2.6,
-      "auto_trim_screenshot": true,
+      "auto_trim_screenshot": false,
       "camera_preset": "tilt_reveal",
       "depth_strength": 0.35,
       "avatar": "none",
-      "badge": "XXAO SPORT · BIOMECHANICS",
-      "h1": "ELIMINATE WRIST INVOLVEMENT",
+      "badge": "BIOMECHANICS · CABLE WORK",
+      "h1": "YOUR WRIST IS STEALING YOUR GAINS.",
       "sub": "Bypass Grip Fatigue · Unlock Higher Motor Unit Recruitment",
       "hooks": [
-        "ELIMINATE WRIST INVOLVEMENT",
-        "STOP LETTING GRIP KILL YOUR SETS"
+        "YOUR WRIST IS STEALING YOUR GAINS."
       ]
     },
     {
       "id": "slide-02-tricep-pushdown",
-      "image": "",
-      "duration_sec": 3.6,
-      "layout": "biomechanics_2d",
+      "image": "../photos/sheet-master.jpg.JPEG",
+      "duration_sec": 3.8,
+      "layout": "macro_inspect",
       "depth_layer": false,
+      "auto_trim_screenshot": false,
       "sfx": { "enter": "sub_hit", "accent": "ui_tick", "exit": "whoosh" },
-      "biomechanics_config": {
-        "view": "side_arm",
-        "highlight_muscle": "tricep",
-        "keyframes": [
-          { "t": 0.0, "shoulder_deg": 0, "elbow_deg": 110, "loop": true },
-          { "t": 0.5, "shoulder_deg": 0, "elbow_deg": 10, "loop": true },
-          { "t": 1.0, "shoulder_deg": 0, "elbow_deg": 110, "loop": true }
-        ],
-        "cable": {
-          "pulley": [0.78, 0.12],
-          "attach": "wrist_cuff"
+      "macro_items": [
+        {
+          "image": "../photos/sheet-master.jpg.JPEG",
+          "auto_trim_screenshot": false,
+          "crop": [0.0, 0.5, 0.333, 0.5],
+          "title": "WRIST JOINT: 0% LOAD",
+          "detail": "Hand stays completely open · Direct cable-to-cuff tension"
         },
-        "dangling_strap": {
-          "enabled": true
-        },
-        "telemetry": [
-          { "label": "WRIST JOINT: 0% LOAD" },
-          { "label": "MOTOR UNIT RECRUITMENT ↑" }
-        ]
-      },
+        {
+          "image": "../photos/sheet-master.jpg.JPEG",
+          "auto_trim_screenshot": false,
+          "crop": [0.333, 0.5, 0.334, 0.5],
+          "title": "MOTOR UNIT RECRUITMENT ↑",
+          "detail": "Humerus locked · Pure elbow extension straight to the tricep"
+        }
+      ],
       "copy": {
         "en_soft": {
           "badge": "CUFF MODE · 01",
           "headline": "CABLE TRICEP PUSHDOWN",
-          "subheadline": "Humerus locked · Pure elbow extension with zero wrist torque"
+          "subheadline": "0% wrist torque · Pure elbow extension & higher tricep recruitment"
         },
         "en_hard": {
           "badge": "CUFF MODE · 01",
@@ -67,103 +64,61 @@
           "subheadline": "Zero wrist involvement · Maximum motor unit recruitment"
         },
         "bm_soft": {
-          "badge": "MOD CUFF · 01",
+          "badge": "CUFF MODE · 01",
           "headline": "CABLE TRICEP PUSHDOWN",
-          "subheadline": "Siku terkunci · Tiada beban pada pergelangan tangan"
+          "subheadline": "0% wrist torque · Pure elbow extension & higher tricep recruitment"
         },
         "bm_hard": {
-          "badge": "MOD CUFF · 01",
-          "headline": "ISOLASI TRICEP MAKSIMUM",
-          "subheadline": "Sifar tekanan pergelangan · Pengaktifan otot lebih tinggi"
+          "badge": "CUFF MODE · 01",
+          "headline": "PURE TRICEP ISOLATION",
+          "subheadline": "Zero wrist involvement · Maximum motor unit recruitment"
         }
       }
     },
     {
       "id": "slide-03-lateral-raise",
-      "image": "",
-      "duration_sec": 3.6,
-      "layout": "biomechanics_2d",
-      "depth_layer": false,
-      "sfx": { "enter": "sub_hit", "accent": "ui_tick", "exit": "whoosh" },
-      "biomechanics_config": {
-        "view": "front_3_4",
-        "highlight_muscle": "lateral_delt",
-        "keyframes": [
-          { "t": 0.0, "shoulder_deg": 10, "elbow_deg": 15, "loop": true },
-          { "t": 0.5, "shoulder_deg": 88, "elbow_deg": 15, "loop": true },
-          { "t": 1.0, "shoulder_deg": 10, "elbow_deg": 15, "loop": true }
-        ],
-        "cable": {
-          "pulley": [0.18, 0.72],
-          "attach": "wrist_cuff"
-        },
-        "dangling_strap": {
-          "enabled": true
-        },
-        "telemetry": [
-          { "label": "GRIP FATIGUE: BYPASSED" },
-          { "label": "MOTOR UNIT RECRUITMENT ↑" }
-        ]
-      },
-      "copy": {
-        "en_soft": {
-          "badge": "CUFF MODE · 02",
-          "headline": "CABLE LATERAL RAISE",
-          "subheadline": "Direct lateral delt tension · No forearm takeover"
-        },
-        "en_hard": {
-          "badge": "CUFF MODE · 02",
-          "headline": "BYPASS GRIP FATIGUE",
-          "subheadline": "Direct cable-to-cuff line · Pure side delt load"
-        },
-        "bm_soft": {
-          "badge": "MOD CUFF · 02",
-          "headline": "CABLE LATERAL RAISE",
-          "subheadline": "Ketegangan terus ke bahu sisi · Tanpa keletihan genggaman"
-        },
-        "bm_hard": {
-          "badge": "MOD CUFF · 02",
-          "headline": "TIADA LAGI LENGUH GENGGAMAN",
-          "subheadline": "Beban terus ke bahu sisi · Pengaktifan otot maksimum"
-        }
-      }
+      "type": "stage_3d",
+      "layout": "stage_3d",
+      "image": "../photos/sheet-master.jpg.JPEG",
+      "crop": [0.667, 0.5, 0.333, 0.5],
+      "duration_sec": 3.4,
+      "auto_trim_screenshot": false,
+      "camera_preset": "tilt_reveal",
+      "depth_strength": 0.35,
+      "avatar": "none",
+      "badge": "CUFF MODE · 02",
+      "h1": "CABLE LATERAL RAISE",
+      "sub": "Grip Fatigue Bypassed · Direct Side Delt Tension to True Failure"
     },
     {
-      "id": "slide-04-macro-hardware",
-      "image": "../photos/IMG_3710.png",
-      "duration_sec": 3.8,
+      "id": "slide-04-hardware-proof",
+      "image": "../photos/sheet-master.jpg.JPEG",
+      "duration_sec": 4.2,
       "layout": "macro_inspect",
       "depth_layer": false,
-      "auto_trim_screenshot": true,
+      "auto_trim_screenshot": false,
       "sfx": { "enter": "metallic_snap", "accent": "ui_tick", "exit": "whoosh" },
       "macro_items": [
         {
-          "image": "../photos/IMG_3710.png",
-          "auto_trim_screenshot": true,
-          "crop": [0.02, 0.08, 0.46, 0.40],
-          "title": "13-INCH NYLON STRAP",
-          "detail": "High-strength polyester & cotton anti-slip weave"
+          "image": "../photos/sheet-master.jpg.JPEG",
+          "auto_trim_screenshot": false,
+          "crop": [0.667, 0.0, 0.333, 0.5],
+          "title": "3-RING STEEL LOCK",
+          "detail": "Rectangular Velcro pass-through loop + dual heavy-duty D-rings"
         },
         {
-          "image": "../photos/IMG_3710.png",
-          "auto_trim_screenshot": true,
-          "crop": [0.52, 0.08, 0.46, 0.40],
-          "title": "DUAL STEEL D-RINGS",
-          "detail": "Reinforced heavy-duty rings for instant carabiner clip"
-        },
-        {
-          "image": "../photos/IMG_3710.png",
-          "auto_trim_screenshot": true,
-          "crop": [0.02, 0.52, 0.46, 0.40],
-          "title": "0.31\" PADDED LINING",
-          "detail": "Thick anti-slip wrist cushion · Zero digging under load"
+          "image": "../photos/sheet-master.jpg.JPEG",
+          "auto_trim_screenshot": false,
+          "crop": [0.333, 0.0, 0.334, 0.5],
+          "title": "13\" ANTI-SLIP LIFTING STRAP",
+          "detail": "Perpendicular 2-in-1 design · Clip for cables, wrap for heavy pulls"
         }
       ],
       "copy": {
         "en_soft": {
-          "badge": "HARDWARE & BUILD",
-          "headline": "ENGINEERED FOR HEAVY LOAD",
-          "subheadline": "2-in-1 Cable Cuff + Lifting Strap"
+          "badge": "2-IN-1 HYBRID BUILD",
+          "headline": "CLIP FOR CABLES. WRAP FOR PULLS.",
+          "subheadline": "Dual steel D-rings + 13\" anti-slip lifting strap in one pair"
         },
         "en_hard": {
           "badge": "HEAVY DUTY",
@@ -171,21 +126,21 @@
           "subheadline": "Clip straight to cables · Wrap straight to bars"
         },
         "bm_soft": {
-          "badge": "REKAAN KUKUH",
-          "headline": "DIREKA UNTUK BEBAN BERAT",
-          "subheadline": "Cuff Kabel + Tali Angkat 2-dalam-1"
+          "badge": "2-IN-1 HYBRID BUILD",
+          "headline": "CLIP FOR CABLES. WRAP FOR PULLS.",
+          "subheadline": "Dual steel D-rings + 13\" anti-slip lifting strap in one pair"
         },
         "bm_hard": {
-          "badge": "TAHAN LASAK",
-          "headline": "PERKAKASAN ANTI LICIN",
-          "subheadline": "Klip terus ke kabel · Lilit terus ke bar"
+          "badge": "HEAVY DUTY",
+          "headline": "ZERO SLIP HARDWARE",
+          "subheadline": "Clip straight to cables · Wrap straight to bars"
         }
       }
     },
     {
       "id": "slide-05-sizing-outro",
       "image": "",
-      "duration_sec": 2.8,
+      "duration_sec": 3.0,
       "layout": "outro",
       "depth_layer": false,
       "sfx": { "enter": "riser", "accent": "chime", "exit": "none" },
@@ -193,13 +148,13 @@
         "en_soft": {
           "badge": "SIZING GUIDE",
           "headline": "FITS 6.5\" – 8.2\" WRISTS",
-          "subheadline": "16.5 – 20.8 cm · Measure wrist circumference",
+          "subheadline": "16.5 – 20.8 cm · Adjustable Velcro lock",
           "spec_pills": [
-            "13\" Strap Length",
+            "13\" Anti-Slip Strap",
             "0.31\" Cushion",
-            "Dual Steel D-Rings"
+            "3-Ring Steel Lock"
           ],
-          "cta_label": "Tap Yellow Basket",
+          "cta_label": "Check specs & sizing in Yellow Basket",
           "promo_pill": "2-IN-1 CUFF + STRAP"
         },
         "en_hard": {
@@ -207,36 +162,36 @@
           "headline": "UPGRADE YOUR CABLE DAYS",
           "subheadline": "Fits 6.5\" – 8.2\" wrists (16.5 – 20.8 cm)",
           "spec_pills": [
-            "13\" Strap Length",
+            "13\" Anti-Slip Strap",
             "0.31\" Cushion",
-            "Dual Steel D-Rings"
+            "3-Ring Steel Lock"
           ],
           "cta_label": "Tap Yellow Basket",
           "promo_pill": "2-IN-1 CUFF + STRAP"
         },
         "bm_soft": {
-          "badge": "PANDUAN SAIZ",
-          "headline": "SESUAI PERGELANGAN 6.5\" – 8.2\"",
-          "subheadline": "16.5 – 20.8 cm · Ukur lilitan pergelangan tangan",
+          "badge": "SIZING GUIDE",
+          "headline": "FITS 6.5\" – 8.2\" WRISTS",
+          "subheadline": "16.5 – 20.8 cm · Adjustable Velcro lock",
           "spec_pills": [
-            "Tali 13\"",
-            "Kusyen 0.31\"",
-            "Cincin D Keluli Berganda"
+            "13\" Anti-Slip Strap",
+            "0.31\" Cushion",
+            "3-Ring Steel Lock"
           ],
-          "cta_label": "Tekan Beg Kuning",
-          "promo_pill": "CUFF + TALI 2-DALAM-1"
+          "cta_label": "Check specs & sizing in Yellow Basket",
+          "promo_pill": "2-IN-1 CUFF + STRAP"
         },
         "bm_hard": {
-          "badge": "STOK SEDIA",
-          "headline": "NAIK TARAF LATIHAN KABEL",
-          "subheadline": "Saiz 6.5\" – 8.2\" (16.5 – 20.8 cm)",
+          "badge": "READY STOCK",
+          "headline": "UPGRADE YOUR CABLE DAYS",
+          "subheadline": "Fits 6.5\" – 8.2\" wrists (16.5 – 20.8 cm)",
           "spec_pills": [
-            "Tali 13\"",
-            "Kusyen 0.31\"",
-            "Cincin D Keluli Berganda"
+            "13\" Anti-Slip Strap",
+            "0.31\" Cushion",
+            "3-Ring Steel Lock"
           ],
-          "cta_label": "Tekan Beg Kuning",
-          "promo_pill": "CUFF + TALI 2-DALAM-1"
+          "cta_label": "Tap Yellow Basket",
+          "promo_pill": "2-IN-1 CUFF + STRAP"
         }
       }
     }
