@@ -4,19 +4,40 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>XXΛO Padded Wrist Lifting Strap — Real-Spec 3D PBR Studio</title>
-<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 <style>
+  :root {
+    --background: #0f172a;
+    --foreground: #f8fafc;
+    --card: #1e293b;
+    --border: #334155;
+    --primary: #2563eb;
+    --primary-foreground: #ffffff;
+    --secondary: #334155;
+    --muted-foreground: #94a3b8;
+  }
   * { box-sizing: border-box; }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100%;
     overflow: hidden;
     display: flex; flex-direction: column;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
     user-select: none; -webkit-user-select: none;
   }
   header {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 8px; padding: 8px 12px; font-size: 12px; flex-shrink: 0; z-index: 10;
+    background: var(--card);
     border-bottom: 1px solid var(--border);
+  }
+  .toolbar-group {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0;
+  }
+  .title {
+    font-weight: 600; font-size: 14px; letter-spacing: -0.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   main {
     flex: 1; position: relative; min-height: 360px; width: 100%; overflow: hidden;
@@ -26,71 +47,215 @@
   .pill {
     cursor: pointer;
     transition: all 140ms ease;
+    background: var(--background);
+    color: var(--foreground);
     border: 1px solid var(--border);
-    padding: 4px 10px;
+    padding: 5px 10px;
     border-radius: 6px;
     font-size: 12px;
     line-height: 1.25;
   }
+  .pill:hover { background: var(--secondary); }
   .pill.active {
     background: var(--primary);
     color: var(--primary-foreground);
     border-color: transparent;
   }
+  .pill-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: transparent;
+    font-weight: 600;
+  }
+  .pill-primary:hover { opacity: 0.9; background: var(--primary); }
+  .pill-share {
+    background: #10b981;
+    color: #ffffff;
+    border-color: transparent;
+    font-weight: 600;
+  }
+  .pill-share:hover { opacity: 0.9; background: #10b981; }
+  .pill:disabled { opacity: 0.6; cursor: wait; }
   .badge {
     font-size: 11px;
     padding: 2px 8px;
     border-radius: 9999px;
     white-space: nowrap;
+    background: var(--secondary);
+    color: var(--muted-foreground);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  #bottomBar {
+    position: absolute; bottom: 12px; left: 12px; right: 12px;
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 8px; pointer-events: none;
+  }
+  .parts-panel {
+    pointer-events: auto;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    background: rgba(30, 41, 59, 0.9);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; font-size: 12px; max-width: 100%;
+  }
+  .parts-label { color: var(--muted-foreground); font-weight: 500; margin-right: 4px; }
+  #partsList { display: flex; flex-wrap: wrap; gap: 4px; }
+  .part-btn {
+    padding: 3px 8px; border-radius: 4px; border: none; cursor: pointer;
+    background: var(--secondary); color: var(--foreground); font-size: 11px;
+    transition: opacity 140ms ease;
+  }
+  .hint-panel {
+    display: none;
+    background: rgba(30, 41, 59, 0.85);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 10px; font-size: 11px; color: var(--muted-foreground);
+  }
+  @media (min-width: 768px) { .hint-panel { display: block; } }
+  #errorBox {
+    display: none; position: absolute; inset: 0; align-items: center; justify-content: center;
+    padding: 24px; text-align: center; background: var(--background); color: var(--foreground); font-size: 14px;
   }
 </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col h-full">
+<body>
 
   <!-- Top Studio Toolbar -->
-  <header class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-[var(--border)] bg-[var(--card)] text-xs shrink-0 z-10">
-    <div class="flex items-center gap-2 min-w-0">
-      <span class="font-semibold tracking-tight text-sm truncate">XXΛO Wrist Lifting Strap</span>
-      <span id="statsBadge" class="badge bg-[var(--secondary)] text-[var(--muted-foreground)] font-mono">Initializing...</span>
+  <header>
+    <div class="toolbar-group">
+      <span class="title">XXΛO Wrist Lifting Strap</span>
+      <span id="statsBadge" class="badge">Initializing...</span>
     </div>
 
-    <div class="flex flex-wrap items-center gap-1.5">
-      <button class="pill bg-[var(--background)] hover:bg-[var(--secondary)] active" data-cam="hero">Front Hero</button>
-      <button class="pill bg-[var(--background)] hover:bg-[var(--secondary)]" data-cam="drings">D-Ring Pair</button>
-      <button class="pill bg-[var(--background)] hover:bg-[var(--secondary)]" data-cam="quilt">Inner Quilt</button>
-      <button class="pill bg-[var(--background)] hover:bg-[var(--secondary)]" data-cam="back">Back Velcro</button>
-      <button class="pill bg-[var(--background)] hover:bg-[var(--secondary)]" data-cam="patch">Patch Close-up</button>
+    <div class="toolbar-group">
+      <button class="pill active" data-cam="hero">Front Hero</button>
+      <button class="pill" data-cam="drings">D-Ring Pair</button>
+      <button class="pill" data-cam="quilt">Inner Quilt</button>
+      <button class="pill" data-cam="back">Back Velcro</button>
+      <button class="pill" data-cam="patch">Patch Close-up</button>
     </div>
 
-    <div class="flex flex-wrap items-center gap-1.5">
-      <button id="btnSpin" class="pill bg-[var(--background)] hover:bg-[var(--secondary)]">Turntable</button>
-      <button id="btnExplode" class="pill bg-[var(--background)] hover:bg-[var(--secondary)]">Explode</button>
-      <button id="btnMode" class="pill bg-[var(--background)] hover:bg-[var(--secondary)]">Shading: PBR</button>
-      <button id="btnBg" class="pill bg-[var(--background)] hover:bg-[var(--secondary)]">Studio: Light</button>
-      <button id="btnDownload" class="pill bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90" style="border-color:transparent">Export .GLB</button>
+    <div class="toolbar-group">
+      <button id="btnSpin" class="pill">Turntable</button>
+      <button id="btnExplode" class="pill">Explode</button>
+      <button id="btnMode" class="pill">Shading: PBR</button>
+      <button id="btnBg" class="pill">Studio: Light</button>
+      <button id="btnDownload" class="pill pill-primary">Export .GLB</button>
     </div>
   </header>
 
   <!-- Main 3D Viewport (WebGL2 -> WebGL1 -> Canvas 2D Software PBR) -->
-  <main id="viewport" class="relative flex-1 min-h-0 w-full overflow-hidden">
+  <main id="viewport">
     <canvas id="glCanvas"></canvas>
 
     <!-- Bottom Part Inspector & Controls -->
-    <div id="bottomBar" class="absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2 pointer-events-none">
-      <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 bg-[var(--card)]/90 backdrop-blur-md border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs shadow-sm max-w-full">
-        <span class="text-[var(--muted-foreground)] font-medium mr-1">Parts:</span>
-        <span id="partsList" class="flex flex-wrap gap-1"></span>
+    <div id="bottomBar">
+      <div class="parts-panel">
+        <span class="parts-label">Parts:</span>
+        <span id="partsList"></span>
       </div>
-      <div class="hidden md:block bg-[var(--card)]/85 backdrop-blur-md border border-[var(--border)] rounded-lg px-2.5 py-1 text-xs text-[var(--muted-foreground)]">
+      <div class="hint-panel">
         Drag to orbit · Right-drag / Shift+drag to pan · Scroll / Pinch to zoom
       </div>
     </div>
-    <div id="errorBox" style="display:none; position:absolute; inset:0; align-items:center; justify-content:center; padding:24px; text-align:center;" class="bg-[var(--background)] text-[var(--foreground)] text-sm"></div>
+    <div id="errorBox"></div>
   </main>
 
 <script>
 // Exact perspective-rectified XXAO logo mask encoded as 512x256 alternating RLE (starts with 0=black)
-const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,440,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,26,25,375,7,72,7,24,31,34,3,23,24,287,7,72,7,23,32,32,6,20,28,285,7,72,7,23,33,30,7,19,30,284,7,72,7,23,34,28,9,17,31,284,7,72,7,23,34,27,10,16,33,115,33,38,55,42,7,72,7,23,35,26,11,14,34,114,35,33,62,39,7,72,7,24,34,25,12,13,36,112,36,31,66,37,7,72,7,24,35,23,14,11,37,112,36,29,70,35,7,72,7,25,35,21,15,10,39,111,35,28,74,33,7,72,7,26,34,20,17,8,40,111,35,27,76,32,7,72,7,26,35,18,18,7,42,111,33,27,78,31,7,72,7,27,34,17,20,5,8,2,33,111,32,27,80,30,7,72,7,28,34,15,21,4,7,4,34,110,32,25,83,29,7,72,7,28,35,13,32,6,34,110,30,25,85,28,7,72,7,29,34,12,32,7,34,110,29,26,85,28,7,72,7,29,35,10,32,9,33,110,29,25,87,27,7,72,7,30,34,9,32,10,34,109,28,25,88,27,7,72,7,31,34,7,32,12,34,108,28,24,90,26,7,72,7,31,35,5,32,13,34,15,9,9,9,66,27,25,90,26,7,72,7,32,34,4,32,15,34,12,30,64,28,24,92,25,7,72,7,32,35,2,32,16,34,11,31,62,29,24,93,25,7,72,7,33,67,18,34,9,32,61,30,24,93,25,7,72,7,34,65,19,34,8,33,60,31,23,94,25,7,72,7,34,64,21,34,6,33,60,32,23,95,24,7,72,7,35,62,22,35,4,33,59,34,22,96,24,7,72,7,35,61,24,34,3,33,59,35,22,32,32,32,24,7,72,7,36,59,25,69,59,36,22,30,36,30,24,7,72,7,36,58,27,67,58,37,22,30,38,29,24,7,72,7,37,56,28,66,58,38,22,28,41,28,24,7,72,7,38,54,30,63,58,40,21,28,43,27,24,7,72,7,38,53,32,61,58,41,21,27,44,27,24,7,72,7,39,51,33,60,58,42,21,27,44,27,24,7,72,7,40,49,35,58,57,44,20,27,46,26,24,7,72,7,40,48,36,57,57,45,20,26,47,26,24,7,72,7,41,46,37,56,57,46,20,26,47,26,24,7,72,7,42,44,39,54,56,48,20,25,48,25,25,7,72,7,42,43,40,53,56,49,20,25,48,25,25,7,72,7,43,42,41,51,56,49,20,26,48,25,25,7,72,7,43,41,42,50,55,51,20,25,49,25,25,7,72,7,44,39,44,48,55,52,20,25,49,25,25,7,72,7,45,37,45,47,55,53,20,25,48,26,25,7,72,7,45,37,46,45,54,55,19,26,48,25,26,7,72,7,46,37,45,44,54,56,19,25,49,25,26,7,72,7,47,36,46,42,54,57,19,25,49,25,26,7,72,7,47,37,45,41,53,58,20,25,49,25,26,7,72,7,48,37,45,39,53,59,20,25,49,25,26,7,72,7,48,37,45,38,53,60,20,24,49,26,26,7,72,7,49,37,44,37,52,62,20,24,49,26,26,7,72,7,50,36,44,36,52,63,20,24,49,26,26,7,72,7,41,1,8,37,42,38,50,64,19,25,48,26,27,7,72,7,40,4,7,37,40,39,49,65,19,25,48,26,27,7,72,7,39,5,7,37,39,40,47,67,19,25,48,26,27,7,72,7,38,7,7,37,37,42,45,68,19,25,47,27,27,7,72,7,37,8,8,36,36,43,44,69,19,26,46,26,28,7,72,7,36,10,8,36,34,45,41,71,19,26,45,27,28,7,72,7,35,12,7,37,32,47,39,38,5,28,20,26,45,27,28,7,72,7,35,12,8,36,31,48,38,37,9,26,20,27,43,28,28,7,72,7,34,14,7,37,29,50,36,37,10,26,20,27,42,28,29,7,72,7,33,15,8,36,28,51,35,37,12,25,20,28,39,30,29,7,72,7,32,17,8,36,26,53,34,35,15,24,20,29,37,31,29,7,72,7,31,19,7,37,24,54,34,34,16,24,20,31,32,33,30,7,72,7,30,20,8,36,23,56,34,32,17,24,20,36,11,49,30,7,72,7,29,22,7,37,21,57,34,31,18,24,20,95,31,7,72,7,29,22,8,37,19,59,34,28,20,24,21,94,31,7,72,7,28,24,8,36,18,60,34,27,21,24,21,93,32,7,72,7,27,26,7,37,16,62,33,26,22,24,21,93,32,7,72,7,26,27,8,36,15,64,33,24,22,25,21,92,33,7,72,7,25,29,8,36,13,65,33,22,24,25,22,90,34,7,72,7,24,30,8,37,11,67,32,21,25,25,22,90,34,7,72,7,23,32,8,36,10,32,2,34,33,19,25,26,23,88,35,7,72,7,23,32,9,36,8,32,4,34,32,18,26,27,22,87,36,7,72,7,22,32,10,37,6,32,5,34,32,16,27,28,23,85,37,7,72,7,21,32,12,36,5,32,7,34,32,14,28,28,24,83,38,7,72,7,20,32,14,36,3,32,8,34,32,13,29,28,24,82,39,7,72,7,19,33,14,37,1,32,10,34,31,11,30,30,24,80,40,7,72,7,18,33,16,68,11,34,13,3,16,9,31,30,25,78,41,7,72,7,18,32,17,67,13,34,10,5,16,8,31,32,26,75,42,7,72,7,17,32,19,65,14,35,8,6,16,7,32,32,27,72,44,7,72,7,16,32,21,63,16,34,6,8,17,4,33,33,29,68,46,7,72,7,15,32,22,62,18,34,4,9,19,1,34,33,30,65,48,7,72,7,15,31,24,60,19,34,3,10,54,33,33,60,50,7,72,7,15,30,26,57,22,33,3,9,55,33,36,52,55,7,72,7,15,28,29,55,24,31,4,9,56,31,144,7,72,7,73,2,9,16,7,18,48,8,6,6,233,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,7,426,7,72,440,72,440,72,440,72,440,72,440,72,440,72,440,72,440,20516";
+const PATCH_LOGO_RLE =
+  "20516," +
+  "440,72,".repeat(8) +
+  "7,426,7,72,".repeat(37) +
+  "7,26,25,375,7,72," +
+  "7,24,31,34,3,23,24,287,7,72," +
+  "7,23,32,32,6,20,28,285,7,72," +
+  "7,23,33,30,7,19,30,284,7,72," +
+  "7,23,34,28,9,17,31,284,7,72," +
+  "7,23,34,27,10,16,33,115,33,38,55,42,7,72," +
+  "7,23,35,26,11,14,34,114,35,33,62,39,7,72," +
+  "7,24,34,25,12,13,36,112,36,31,66,37,7,72," +
+  "7,24,35,23,14,11,37,112,36,29,70,35,7,72," +
+  "7,25,35,21,15,10,39,111,35,28,74,33,7,72," +
+  "7,26,34,20,17,8,40,111,35,27,76,32,7,72," +
+  "7,26,35,18,18,7,42,111,33,27,78,31,7,72," +
+  "7,27,34,17,20,5,8,2,33,111,32,27,80,30,7,72," +
+  "7,28,34,15,21,4,7,4,34,110,32,25,83,29,7,72," +
+  "7,28,35,13,32,6,34,110,30,25,85,28,7,72," +
+  "7,29,34,12,32,7,34,110,29,26,85,28,7,72," +
+  "7,29,35,10,32,9,33,110,29,25,87,27,7,72," +
+  "7,30,34,9,32,10,34,109,28,25,88,27,7,72," +
+  "7,31,34,7,32,12,34,108,28,24,90,26,7,72," +
+  "7,31,35,5,32,13,34,15,9,9,9,66,27,25,90,26,7,72," +
+  "7,32,34,4,32,15,34,12,30,64,28,24,92,25,7,72," +
+  "7,32,35,2,32,16,34,11,31,62,29,24,93,25,7,72," +
+  "7,33,67,18,34,9,32,61,30,24,93,25,7,72," +
+  "7,34,65,19,34,8,33,60,31,23,94,25,7,72," +
+  "7,34,64,21,34,6,33,60,32,23,95,24,7,72," +
+  "7,35,62,22,35,4,33,59,34,22,96,24,7,72," +
+  "7,35,61,24,34,3,33,59,35,22,32,32,32,24,7,72," +
+  "7,36,59,25,69,59,36,22,30,36,30,24,7,72," +
+  "7,36,58,27,67,58,37,22,30,38,29,24,7,72," +
+  "7,37,56,28,66,58,38,22,28,41,28,24,7,72," +
+  "7,38,54,30,63,58,40,21,28,43,27,24,7,72," +
+  "7,38,53,32,61,58,41,21,27,44,27,24,7,72," +
+  "7,39,51,33,60,58,42,21,27,44,27,24,7,72," +
+  "7,40,49,35,58,57,44,20,27,46,26,24,7,72," +
+  "7,40,48,36,57,57,45,20,26,47,26,24,7,72," +
+  "7,41,46,37,56,57,46,20,26,47,26,24,7,72," +
+  "7,42,44,39,54,56,48,20,25,48,25,25,7,72," +
+  "7,42,43,40,53,56,49,20,25,48,25,25,7,72," +
+  "7,43,42,41,51,56,49,20,26,48,25,25,7,72," +
+  "7,43,41,42,50,55,51,20,25,49,25,25,7,72," +
+  "7,44,39,44,48,55,52,20,25,49,25,25,7,72," +
+  "7,45,37,45,47,55,53,20,25,48,26,25,7,72," +
+  "7,45,37,46,45,54,55,19,26,48,25,26,7,72," +
+  "7,46,37,45,44,54,56,19,25,49,25,26,7,72," +
+  "7,47,36,46,42,54,57,19,25,49,25,26,7,72," +
+  "7,47,37,45,41,53,58,20,25,49,25,26,7,72," +
+  "7,48,37,45,39,53,59,20,25,49,25,26,7,72," +
+  "7,48,37,45,38,53,60,20,24,49,26,26,7,72," +
+  "7,49,37,44,37,52,62,20,24,49,26,26,7,72," +
+  "7,50,36,44,36,52,63,20,24,49,26,26,7,72," +
+  "7,41,1,8,37,42,38,50,64,19,25,48,26,27,7,72," +
+  "7,40,4,7,37,40,39,49,65,19,25,48,26,27,7,72," +
+  "7,39,5,7,37,39,40,47,67,19,25,48,26,27,7,72," +
+  "7,38,7,7,37,37,42,45,68,19,25,47,27,27,7,72," +
+  "7,37,8,8,36,36,43,44,69,19,26,46,26,28,7,72," +
+  "7,36,10,8,36,34,45,41,71,19,26,45,27,28,7,72," +
+  "7,35,12,7,37,32,47,39,38,5,28,20,26,45,27,28,7,72," +
+  "7,35,12,8,36,31,48,38,37,9,26,20,27,43,28,28,7,72," +
+  "7,34,14,7,37,29,50,36,37,10,26,20,27,42,28,29,7,72," +
+  "7,33,15,8,36,28,51,35,37,12,25,20,28,39,30,29,7,72," +
+  "7,32,17,8,36,26,53,34,35,15,24,20,29,37,31,29,7,72," +
+  "7,31,19,7,37,24,54,34,34,16,24,20,31,32,33,30,7,72," +
+  "7,30,20,8,36,23,56,34,32,17,24,20,36,11,49,30,7,72," +
+  "7,29,22,7,37,21,57,34,31,18,24,20,95,31,7,72," +
+  "7,29,22,8,37,19,59,34,28,20,24,21,94,31,7,72," +
+  "7,28,24,8,36,18,60,34,27,21,24,21,93,32,7,72," +
+  "7,27,26,7,37,16,62,33,26,22,24,21,93,32,7,72," +
+  "7,26,27,8,36,15,64,33,24,22,25,21,92,33,7,72," +
+  "7,25,29,8,36,13,65,33,22,24,25,22,90,34,7,72," +
+  "7,24,30,8,37,11,67,32,21,25,25,22,90,34,7,72," +
+  "7,23,32,8,36,10,32,2,34,33,19,25,26,23,88,35,7,72," +
+  "7,23,32,9,36,8,32,4,34,32,18,26,27,22,87,36,7,72," +
+  "7,22,32,10,37,6,32,5,34,32,16,27,28,23,85,37,7,72," +
+  "7,21,32,12,36,5,32,7,34,32,14,28,28,24,83,38,7,72," +
+  "7,20,32,14,36,3,32,8,34,32,13,29,28,24,82,39,7,72," +
+  "7,19,33,14,37,1,32,10,34,31,11,30,30,24,80,40,7,72," +
+  "7,18,33,16,68,11,34,13,3,16,9,31,30,25,78,41,7,72," +
+  "7,18,32,17,67,13,34,10,5,16,8,31,32,26,75,42,7,72," +
+  "7,17,32,19,65,14,35,8,6,16,7,32,32,27,72,44,7,72," +
+  "7,16,32,21,63,16,34,6,8,17,4,33,33,29,68,46,7,72," +
+  "7,15,32,22,62,18,34,4,9,19,1,34,33,30,65,48,7,72," +
+  "7,15,31,24,60,19,34,3,10,54,33,33,60,50,7,72," +
+  "7,15,30,26,57,22,33,3,9,55,33,36,52,55,7,72," +
+  "7,15,28,29,55,24,31,4,9,56,31,144,7,72," +
+  "7,73,2,9,16,7,18,48,8,6,6,233,7,72," +
+  "7,426,7,72,".repeat(38) +
+  "440,72,".repeat(7) +
+  "440,20516";
 
 (function() {
   const viewport = document.getElementById('viewport');
@@ -217,7 +382,7 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
     }
   }
 
-  // --- Parametric 3D Geometry Primitives (Strictly Outward CCW Winding!) ---
+  // --- Parametric 3D Geometry Primitives ---
   function addSweptTube(mesh, pts, radius, radialSegs=16, closed=false, uvScaleU=18.0, uvScaleV=1.0) {
     const nPts = pts.length;
     if (nPts < 2) return;
@@ -369,7 +534,7 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
     }
   }
 
-  // --- REAL-SPEC XXAO Padded Wrist Lifting Strap Geometry (Matches All 10 Real Photos!) ---
+  // --- REAL-SPEC XXAO Padded Wrist Lifting Strap Geometry ---
   function buildAllGeometry(lowPoly=false) {
     const neoprene = new SubMesh("Neoprene_Quilted_Cuff", "neoprene_pad", "Quilted Cuff", [0,0,0]);
     const binding  = new SubMesh("Rolled_Edge_Binding", "binding_piping", "Piping", [0,0.018,0]);
@@ -469,12 +634,10 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
     addCylBand(webbingB, Rc-0.0004, Rc+0.0022, rad(-40), rad(12.5), wy0, wy1, Math.round(30*wS), sv, 18, true);
     addCylBand(webbingP, Rc-0.0002, Rc+0.0030, rad(12.5), rad(23.5), wy0+0.0025, wy1-0.0025, Math.max(5,Math.round(10*wS)), sv, 20, false, 20, 0.0006);
     addStitchLineCyl(stitch, Rc+0.0031, Array.from({length:12},(_,i)=>[rad(21), wy0+0.004+(wy1-wy0-0.008)*i/11]), true, 0.0020, 0.0010, lowPoly);
-    // Outer folded-back 50mm Velcro strap sweeping across front-left (-128..+11.5 deg)
     addCylBand(webbingB, Rc+0.0022, Rc+0.0052, rad(-128), rad(11.5), wy0-0.0003, wy1+0.0003, Math.round(78*wS), sv, 18, true);
     addCylBand(webbingB, Rc+0.0006, Rc+0.0058, rad(7.5), rad(13.8), wy0+0.0010, wy1-0.0010, Math.max(5,Math.round(10*wS)), sv, 18, true);
     addStitchLineCyl(stitch, Rc+0.0053, Array.from({length:12},(_,i)=>[rad(-125), wy0+0.003+(wy1-wy0-0.006)*i/11]), true, 0.0022, 0.0011, lowPoly);
 
-    // Single vertical D-ring pair bridge at th = +45 deg (cross-ribbed via swapUV=true!)
     const thD=rad(45.0), dThB=rad(19.5);
     addCylBand(webbingP, Rc-0.0002, Rc+0.0038, thD-dThB, thD+dThB, wy0-0.0040, wy1+0.0040, Math.max(10,Math.round(20*wS)), sv, 22, false, 22, 0.0007, true);
     for (const sgn of [-1, 1]) {
@@ -485,7 +648,7 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
     addBartackCyl(stitch, Rc+0.0053, thD-dThB*0.84, thD+dThB*0.84, wy0+0.0064, lowPoly);
     addBartackCyl(stitch, Rc+0.0053, thD-dThB*0.84, thD+dThB*0.84, 0.5*(wy0+wy1), lowPoly);
 
-    // 3. Molded 3D XXAO PVC Rubber Brand Patch (curved flush on folded-back Velcro strap)
+    // 3. Molded 3D XXAO PVC Rubber Brand Patch
     const rBase=0.0405, rFace=0.0425, py0=yMid-0.01175, py1=yMid+0.01175;
     const pArcW=0.0235*(1024/448), pDth=(pArcW/rFace)*0.5, pTh0=rad(-42)-pDth, pTh1=rad(-42)+pDth;
     const pNu=lowPoly?22:38, pNv=lowPoly?9:16, fGrid=[], bGrid=[];
@@ -519,7 +682,7 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
                      mkP(f=>[sTh0,sY0+(sY1-sY0)*f],8), mkP(f=>[sTh1,sY0+(sY1-sY0)*f],8)])
       addStitchLineCyl(stitch, rFace-0.00034, l, true, 0.0020, 0.0010, lowPoly);
 
-    // 4. EXACT HARDWARE = 3 RINGS TOTAL (1 Rectangular Buckle + 1 Pair of Opposing Vertical D-Rings!)
+    // 4. 3 Rings Total (1 Rectangular Buckle + 1 Pair of Opposing Vertical D-Rings)
     const wireR=0.00205, rHW=0.0390, cSegR=lowPoly?5:9, aSegD=lowPoly?16:28, rSegHW=lowPoly?10:18;
     const mkRect = (w,h,c) => {
       const hw=w/2, hh=h/2, pts=[];
@@ -553,7 +716,7 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
     addSweptTube(steel, placeHW(mkDRing(0.0265,0.0205,0.0048), rad(45.0), rHW+0.0002, 0.0716, 11, 90), wireR, rSegHW, true, 16);
     addSweptTube(steel, placeHW(mkDRing(0.0265,0.0192,0.0048), rad(45.0), rHW+0.0002, 0.0218, 11, -90), wireR, rSegHW, true, 16);
 
-    // 5. Real 13-inch x 36mm 2-Sided Open Lifting Strap (Dual muted-grey grip stripes on top, solid black reverse!)
+    // 5. Real 13-inch x 36mm 2-Sided Open Lifting Strap
     const catmull = (cp, sps=14) => {
       const ext = [vSub(vMul(cp[0],2), cp[1]), ...cp, vSub(vMul(cp[cp.length-1],2), cp[cp.length-2])];
       const out = [];
@@ -686,7 +849,6 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
     const mats = {};
     const mkRand = (seed) => () => { seed = (seed*1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 
-    // 1. Authentic fine cross-ribbed nylon webbing (256x256 POT)
     for (const [bordered, key] of [[true,'nylon_webbing_bordered'], [false,'nylon_webbing']]) {
       const W=256, H=256, hMap=new Uint8Array(W*H), alb=new Uint8Array(W*H*4), mr=new Uint8Array(W*H*4);
       const ribsU=38, yarnsV=26;
@@ -714,7 +876,6 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
       mats[key] = { w:W, h:H, clampX:false, clampY:bordered, alb, norm:heightToNormalBytes(hMap,W,H,3.2,true,!bordered), mr, baseColor:[1,1,1,1], metallic:1, roughness:1, normalScale:1.3 };
     }
 
-    // 2. 2-Sided 36mm Lifting Strap: Grip side (muted charcoal-grey 4-col stripes) + Reverse side (solid jet-black)
     const gCols=[0.225,0.270,0.315,0.360, 0.640,0.685,0.730,0.775], dpt=34;
     for (const [hasStripes, key] of [[true,'striped_strap'], [false,'striped_strap_back']]) {
       const W=256, H=256, hMap=new Uint8Array(W*H), alb=new Uint8Array(W*H*4), mr=new Uint8Array(W*H*4);
@@ -747,7 +908,6 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
       mats[key] = { w:W, h:H, clampX:true, clampY:false, alb, norm:heightToNormalBytes(hMap,W,H,3.3,false,true), mr, baseColor:[1,1,1,1], metallic:1, roughness:1, normalScale:hasStripes?1.35:1.25 };
     }
 
-    // 3. Neoprene & Binding Piping
     {
       const W=256, H=256, rng=mkRand(101);
       const nh=new Uint8Array(W*H), na=new Uint8Array(W*H*4), nmr=new Uint8Array(W*H*4);
@@ -767,7 +927,6 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
       mats.binding_piping = { w:W, h:H, clampX:false, clampY:false, alb:ba, norm:heightToNormalBytes(bh,W,H,1.25), mr:bmr, baseColor:[1,1,1,1], metallic:1, roughness:1, normalScale:1.1 };
     }
 
-    // 4. Velcro Fuzzy Loop Bed & Chrome-Plated Stainless Steel
     {
       const W=256, H=256, rng=mkRand(202), vh=new Uint8Array(W*H); vh.fill(60);
       for (let i=0; i<3600; i++) {
@@ -794,7 +953,6 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
       mats.chrome_steel = { w:W, h:H, clampX:false, clampY:false, alb:sa, norm:heightToNormalBytes(sh,W,H,0.28), mr:smr, baseColor:[1,1,1,1], metallic:1, roughness:1, normalScale:0.35 };
     }
 
-    // 5. Exact XXAO Molded PVC Patch (512x256 POT decoded synchronously from RLE)
     {
       const W=512, H=256, rawMask=decodeLogoRLE(PATCH_LOGO_RLE, W, H);
       const logoAA=boxBlurU8(rawMask, W, H, 1), logoBevel=boxBlurU8(boxBlurU8(rawMask, W, H, 2), W, H, 1);
@@ -815,42 +973,66 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
     return mats;
   }
 
-  // --- Client-Side Binary glTF 2.0 (.glb) Exporter ---
-  function exportMeshesToGLB(meshes) {
-    const chunks=[], bvs=[], accs=[], gMeshes=[], gNodes=[], gMats=[], matMap={};
-    const mCols = {
-      neoprene_pad:[0.06,0.062,0.068,1,0,0.88], binding_piping:[0.065,0.068,0.074,1,0,0.84],
-      nylon_webbing_bordered:[0.055,0.058,0.062,1,0,0.66], nylon_webbing:[0.055,0.058,0.062,1,0,0.66],
-      velcro_loop:[0.035,0.036,0.04,1,0,0.95], patch_pvc:[0.08,0.082,0.09,1,0,0.58],
-      chrome_steel:[0.86,0.88,0.91,1,1.0,0.14], striped_strap:[0.14,0.15,0.17,1,0,0.68],
-      striped_strap_back:[0.05,0.052,0.058,1,0,0.75], stitching_thread:[0.015,0.016,0.018,1,0,0.78]
-    };
+  // --- Full-Texture PBR Binary glTF 2.0 (.glb) Exporter ---
+  async function rgbaToPngBytes(rgba, w, h) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(rgba), w, h), 0, 0);
+    const blob = await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('PNG encode failed')), 'image/png'));
+    return new Uint8Array(await blob.arrayBuffer());
+  }
+
+  async function exportMeshesToGLB(meshes, rawMats) {
+    const chunks=[], bvs=[], accs=[], gMeshes=[], gNodes=[], gMats=[], gImages=[], gTextures=[], gSamplers=[];
+    const matMap={}, samplerMap={};
     let byteOff=0;
-    const pushBV = (ab, target) => {
+    const pushBV = (u8, target) => {
       const pad=(4-(byteOff%4))%4; if(pad){chunks.push(new Uint8Array(pad)); byteOff+=pad;}
-      const idx=bvs.length; bvs.push({buffer:0,byteOffset:byteOff,byteLength:ab.byteLength,target});
-      chunks.push(new Uint8Array(ab)); byteOff+=ab.byteLength; return idx;
+      const idx=bvs.length, bv={buffer:0, byteOffset:byteOff, byteLength:u8.byteLength};
+      if(target) bv.target=target;
+      bvs.push(bv); chunks.push(u8); byteOff+=u8.byteLength; return idx;
     };
+    const getSampler = (cx, cy) => {
+      const k=`${cx?1:0}_${cy?1:0}`; if(k in samplerMap) return samplerMap[k];
+      const idx=gSamplers.length;
+      gSamplers.push({magFilter:9729, minFilter:9987, wrapS:cx?33071:10497, wrapT:cy?33071:10497});
+      return (samplerMap[k]=idx);
+    };
+    const addTex = async (rgba, w, h, cx, cy) => {
+      const bv=pushBV(await rgbaToPngBytes(rgba, w, h), null);
+      const img=gImages.length; gImages.push({bufferView:bv, mimeType:'image/png'});
+      const tex=gTextures.length; gTextures.push({sampler:getSampler(cx, cy), source:img});
+      return tex;
+    };
+
     for (const m of meshes) {
       if (!(m.matKey in matMap)) {
-        matMap[m.matKey]=gMats.length; const c=mCols[m.matKey]||[0.5,0.5,0.5,1,0,0.7];
-        gMats.push({name:m.matKey, pbrMetallicRoughness:{baseColorFactor:c.slice(0,4), metallicFactor:c[4], roughnessFactor:c[5]}});
+        matMap[m.matKey]=gMats.length;
+        const rm=rawMats[m.matKey];
+        const pbr={baseColorFactor:rm.baseColor, metallicFactor:rm.metallic, roughnessFactor:rm.roughness};
+        const gMat={name:m.matKey, pbrMetallicRoughness:pbr, doubleSided:true};
+        if (rm.alb)  pbr.baseColorTexture = {index: await addTex(rm.alb, rm.w, rm.h, rm.clampX, rm.clampY)};
+        if (rm.mr)   pbr.metallicRoughnessTexture = {index: await addTex(rm.mr, rm.w, rm.h, rm.clampX, rm.clampY)};
+        if (rm.norm) gMat.normalTexture = {index: await addTex(rm.norm, rm.w, rm.h, rm.clampX, rm.clampY), scale:rm.normalScale};
+        gMats.push(gMat);
       }
-      const pArr=new Float32Array(m.pos), nArr=new Float32Array(m.nrm), uArr=new Float32Array(m.uv), iArr=new Uint32Array(m.idx);
+      const pArr=new Float32Array(m.pos), nArr=new Float32Array(m.nrm), uArr=new Float32Array(m.uv), tArr=new Float32Array(m.tan), iArr=new Uint32Array(m.idx);
       const mn=[1e9,1e9,1e9], mx=[-1e9,-1e9,-1e9];
       for(let i=0;i<pArr.length;i+=3) for(let d=0;d<3;d++){if(pArr[i+d]<mn[d])mn[d]=pArr[i+d]; if(pArr[i+d]>mx[d])mx[d]=pArr[i+d];}
-      const ap=accs.length; accs.push({bufferView:pushBV(pArr.buffer,34962),componentType:5126,count:pArr.length/3,type:'VEC3',min:mn,max:mx});
-      const an=accs.length; accs.push({bufferView:pushBV(nArr.buffer,34962),componentType:5126,count:nArr.length/3,type:'VEC3'});
-      const au=accs.length; accs.push({bufferView:pushBV(uArr.buffer,34962),componentType:5126,count:uArr.length/2,type:'VEC2'});
-      const ai=accs.length; accs.push({bufferView:pushBV(iArr.buffer,34963),componentType:5125,count:iArr.length,type:'SCALAR'});
+      const ap=accs.length; accs.push({bufferView:pushBV(new Uint8Array(pArr.buffer),34962),componentType:5126,count:pArr.length/3,type:'VEC3',min:mn,max:mx});
+      const an=accs.length; accs.push({bufferView:pushBV(new Uint8Array(nArr.buffer),34962),componentType:5126,count:nArr.length/3,type:'VEC3'});
+      const au=accs.length; accs.push({bufferView:pushBV(new Uint8Array(uArr.buffer),34962),componentType:5126,count:uArr.length/2,type:'VEC2'});
+      const at=accs.length; accs.push({bufferView:pushBV(new Uint8Array(tArr.buffer),34962),componentType:5126,count:tArr.length/4,type:'VEC4'});
+      const ai=accs.length; accs.push({bufferView:pushBV(new Uint8Array(iArr.buffer),34963),componentType:5125,count:iArr.length,type:'SCALAR'});
       gNodes.push({name:m.name, mesh:gMeshes.length});
-      gMeshes.push({name:m.name, primitives:[{attributes:{POSITION:ap,NORMAL:an,TEXCOORD_0:au},indices:ai,material:matMap[m.matKey]}]});
+      gMeshes.push({name:m.name, primitives:[{attributes:{POSITION:ap,NORMAL:an,TEXCOORD_0:au,TANGENT:at},indices:ai,material:matMap[m.matKey]}]});
     }
     const padEnd=(4-(byteOff%4))%4; if(padEnd){chunks.push(new Uint8Array(padEnd)); byteOff+=padEnd;}
-    const doc={asset:{version:'2.0',generator:'Antigravity XXAO Real-Spec 3D Studio'},scene:0,scenes:[{nodes:gNodes.map((_,i)=>i)}],nodes:gNodes,meshes:gMeshes,materials:gMats,accessors:accs,bufferViews:bvs,buffers:[{byteLength:byteOff}]};
-    let jStr=JSON.stringify(doc); while(jStr.length%4!==0) jStr+=' ';
-    const jBytes=new TextEncoder().encode(jStr), total=12+8+jBytes.length+8+byteOff;
-    const out=new Uint8Array(total), dv=new DataView(out.buffer);
+    const doc={asset:{version:'2.0',generator:'XXAO Real-Spec 3D PBR Studio'},scene:0,scenes:[{nodes:gNodes.map((_,i)=>i)}],nodes:gNodes,meshes:gMeshes,materials:gMats,textures:gTextures,images:gImages,samplers:gSamplers,accessors:accs,bufferViews:bvs,buffers:[{byteLength:byteOff}]};
+    const rawJson=new TextEncoder().encode(JSON.stringify(doc)), jPad=(4-(rawJson.length%4))%4;
+    const jBytes=new Uint8Array(rawJson.length+jPad); jBytes.set(rawJson);
+    for(let i=rawJson.length;i<jBytes.length;i++) jBytes[i]=0x20;
+    const total=12+8+jBytes.length+8+byteOff, out=new Uint8Array(total), dv=new DataView(out.buffer);
     out.set([0x67,0x6C,0x54,0x46],0); dv.setUint32(4,2,true); dv.setUint32(8,total,true);
     dv.setUint32(12,jBytes.length,true); out.set([0x4A,0x53,0x4F,0x4E],16); out.set(jBytes,20);
     const bh=20+jBytes.length; dv.setUint32(bh,byteOff,true); out.set([0x42,0x49,0x4E,0x00],bh+4);
@@ -929,14 +1111,14 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
   canvas.addEventListener('contextmenu', e=>e.preventDefault());
   canvas.addEventListener('wheel', e => { e.preventDefault(); cam.goalDist=Math.max(0.09, Math.min(0.60, cam.goalDist*(1+e.deltaY*0.001))); onInteract(false); }, {passive:false});
 
-  function populateUI(meshes, engineLabel) {
+  function populateUI(meshes, engineLabel, rawMats) {
     let totalTris=0; meshes.forEach(m => { totalTris += m.idx.length/3; });
     statsBadge.textContent = `${meshes.length} parts · ${(totalTris/1000).toFixed(1)}k tris · ${engineLabel}`;
     partsEl.innerHTML = '';
     meshes.forEach(m => {
       const b = document.createElement('button');
-      b.className = 'px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-80 transition';
-      b.style.cursor = 'pointer'; b.textContent = m.niceName;
+      b.className = 'part-btn';
+      b.textContent = m.niceName;
       b.onclick = () => {
         m.visible = !m.visible;
         b.style.opacity = m.visible ? '1' : '0.35';
@@ -945,10 +1127,38 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
       };
       partsEl.appendChild(b);
     });
-    document.getElementById('btnDownload').onclick = () => {
-      const blob = exportMeshesToGLB(meshes);
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'xxao_wrist_lifting_strap.glb'; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+
+    const btnDl = document.getElementById('btnDownload');
+    let cachedBlob = null;
+    btnDl.onclick = async () => {
+      btnDl.disabled = true;
+      btnDl.textContent = cachedBlob ? 'Downloading...' : 'Baking PBR .GLB...';
+      try {
+        if (!cachedBlob) cachedBlob = await exportMeshesToGLB(meshes, rawMats);
+        const name = 'xxao_wrist_lifting_strap.glb';
+        const mb = (cachedBlob.size / (1024 * 1024)).toFixed(1);
+        const url = URL.createObjectURL(cachedBlob);
+        const a = document.createElement('a');
+        a.href = url; a.download = name; a.style.display = 'none';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        btnDl.textContent = `Exported (${mb} MB)`;
+
+        const file = new File([cachedBlob], name, { type: 'model/gltf-binary' });
+        if (!document.getElementById('btnShareGLB') && navigator.canShare && navigator.canShare({ files: [file] })) {
+          const sb = document.createElement('button');
+          sb.id = 'btnShareGLB';
+          sb.className = 'pill pill-share';
+          sb.textContent = 'Save via iOS Share';
+          sb.onclick = () => navigator.share({ files: [file], title: name }).catch(() => {});
+          btnDl.parentElement.appendChild(sb);
+        }
+      } catch (err) {
+        btnDl.textContent = 'Export Failed';
+        alert(err && err.message ? err.message : String(err));
+      } finally {
+        btnDl.disabled = false;
+      }
     };
   }
 
@@ -1087,7 +1297,7 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
     });
     const uP={}; ['uOffset','uViewProj','uCamPos','uBaseColor','uMetallic','uRoughness','uNormalScale','uHasBase','uHasNorm','uHasMR','uShadeMode','uDarkStudio','uBaseTex','uNormTex','uMRTex'].forEach(n=>uP[n]=gl.getUniformLocation(progPBR,n));
     const uFVP=gl.getUniformLocation(progFloor,'uVP'), uFDk=gl.getUniformLocation(progFloor,'uDark');
-    populateUI(meshes, 'WebGL2 PBR');
+    populateUI(meshes, 'WebGL2 PBR', rawMats);
 
     const render = () => {
       const t0=performance.now(), dpr=Math.min(window.devicePixelRatio||1,2);
@@ -1127,7 +1337,7 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
     window.__activeEngine='webgl2'; window.__viewerReady=true; render(); requestAnimationFrame(tick);
   }
 
-  // TIER 2: WebGL1 (Zero Extensions Required!)
+  // TIER 2: WebGL1
   function startWebGL1(gl) {
     const meshes = buildAllGeometry(false), rawMats = bakeAllTextures(), glMats = {};
     Object.keys(rawMats).forEach(k => {
@@ -1159,7 +1369,7 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
     }));
     const uP={}; ['uOffset','uViewProj','uCamPos','uBaseColor','uMetallic','uRoughness','uNormalScale','uHasBase','uHasNorm','uHasMR','uShadeMode','uDarkStudio','uBaseTex','uNormTex','uMRTex'].forEach(n=>uP[n]=gl.getUniformLocation(progPBR,n));
     const uFVP=gl.getUniformLocation(progFloor,'uVP'), uFDk=gl.getUniformLocation(progFloor,'uDark');
-    populateUI(meshes, 'WebGL1 PBR');
+    populateUI(meshes, 'WebGL1 PBR', rawMats);
 
     const render = () => {
       const t0=performance.now(), dpr=Math.min(window.devicePixelRatio||1,2);
@@ -1206,10 +1416,10 @@ const PATCH_LOGO_RLE = "20516,440,72,440,72,440,72,440,72,440,72,440,72,440,72,4
     window.__activeEngine='webgl1'; window.__viewerReady=true; render(); requestAnimationFrame(tick);
   }
 
-  // TIER 3: Pure Canvas 2D Software PBR Z-Buffer Rasterizer (Zero WebGL!)
+  // TIER 3: Pure Canvas 2D Software PBR Z-Buffer Rasterizer
   function startSoftware2D(ctx) {
     const meshes = buildAllGeometry(true), mats = bakeAllTextures();
-    populateUI(meshes, 'Software 3D');
+    populateUI(meshes, 'Software 3D', mats);
 
     const SRGB_TO_LIN = new Float32Array(256);
     for (let i=0;i<256;i++) SRGB_TO_LIN[i] = Math.pow(i/255.0, 2.2);
