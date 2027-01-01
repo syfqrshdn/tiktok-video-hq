@@ -14,12 +14,18 @@
       "id": "slide-01-hero",
       "type": "stage_3d",
       "layout": "stage_3d",
-      "image": "../photos/sheet-master.jpg.JPEG",
-      "crop": [0.0, 0.0, 0.333, 0.5],
+      "image": "",
       "duration_sec": 2.6,
-      "auto_trim_screenshot": false,
-      "camera_preset": "tilt_reveal",
-      "depth_strength": 0.35,
+      "depth_layer": false,
+      "camera_preset": "dolly_in",
+      "model_glb": "xxao_wrist_lifting_strap.glb",
+      "model_config": {
+        "scale": 1.05,
+        "rotation_deg": [14, -30, 0],
+        "turntable_deg": 180,
+        "explode_strength": 0,
+        "env_intensity": 1.3
+      },
       "avatar": "none",
       "badge": "BIOMECHANICS · CABLE WORK",
       "h1": "YOUR WRIST IS STEALING YOUR GAINS.",
@@ -92,28 +98,22 @@
     },
     {
       "id": "slide-04-hardware-proof",
-      "image": "../photos/sheet-master.jpg.JPEG",
+      "type": "stage_3d",
+      "layout": "stage_3d",
+      "image": "",
       "duration_sec": 4.2,
-      "layout": "macro_inspect",
       "depth_layer": false,
-      "auto_trim_screenshot": false,
+      "camera_preset": "orbit_gentle",
+      "model_glb": "xxao_wrist_lifting_strap.glb",
+      "model_config": {
+        "scale": 1.0,
+        "rotation_deg": [18, -24, 0],
+        "turntable_deg": 90,
+        "explode_strength": 0.75,
+        "env_intensity": 1.3
+      },
+      "avatar": "none",
       "sfx": { "enter": "metallic_snap", "accent": "ui_tick", "exit": "whoosh" },
-      "macro_items": [
-        {
-          "image": "../photos/sheet-master.jpg.JPEG",
-          "auto_trim_screenshot": false,
-          "crop": [0.667, 0.0, 0.333, 0.5],
-          "title": "3-RING STEEL LOCK",
-          "detail": "Rectangular Velcro pass-through loop + dual heavy-duty D-rings"
-        },
-        {
-          "image": "../photos/sheet-master.jpg.JPEG",
-          "auto_trim_screenshot": false,
-          "crop": [0.333, 0.0, 0.334, 0.5],
-          "title": "13\" ANTI-SLIP LIFTING STRAP",
-          "detail": "Perpendicular 2-in-1 design · Clip for cables, wrap for heavy pulls"
-        }
-      ],
       "copy": {
         "en_soft": {
           "badge": "2-IN-1 HYBRID BUILD",
