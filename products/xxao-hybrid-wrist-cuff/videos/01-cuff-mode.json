@@ -14,7 +14,7 @@
       "id": "slide-01-hero",
       "type": "stage_3d",
       "layout": "stage_3d",
-      "image": "../photos/hero-flatlay.png",
+      "image": "../photos/IMG_3720.png",
       "duration_sec": 2.8,
       "auto_trim_screenshot": true,
       "camera_preset": "tilt_reveal",
@@ -150,7 +150,7 @@
     },
     {
       "id": "slide-04-hardware",
-      "image": "../photos/strap-closeup.png",
+      "image": "../photos/IMG_3709.png",
       "duration_sec": 3.2,
       "layout": "callout_pointers",
       "depth_layer": true,
@@ -197,7 +197,7 @@
     },
     {
       "id": "slide-05-real-fit",
-      "image": "../photos/review-wrist.png",
+      "image": "../photos/IMG_3717.png",
       "duration_sec": 2.8,
       "layout": "spec_pills",
       "depth_layer": true,
@@ -252,7 +252,7 @@
     },
     {
       "id": "slide-06-sizing-outro",
-      "image": "../photos/sizing-chart.png",
+      "image": "../photos/IMG_3714.png",
       "duration_sec": 2.8,
       "layout": "outro",
       "depth_layer": false,
