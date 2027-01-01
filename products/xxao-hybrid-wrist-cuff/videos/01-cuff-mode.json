@@ -1,45 +1,47 @@
 {
+  "schema_version": "1.0",
   "product_slug": "xxao-hybrid-wrist-cuff",
-  "video_name": "01-cuff-mode",
-  "brand": "XXAO SPORT",
+  "product_name": "XXAO 2-in-1 Hybrid Wrist Cuff",
   "render_mode": "draft",
+  "render_targets": ["en_soft"],
+  "theme": "dark_blueprint",
+  "motion_preset": "sleek_tech",
+  "closing_style": "yellow_basket_cue",
   "fps": 60,
   "resolution": { "width": 1080, "height": 1920 },
-  "theme": {
-    "background": "#0B0E14",
-    "surface": "#151A23",
-    "accent": "#E63946",
-    "aligned": "#22C55E",
-    "text_primary": "#F8FAFC",
-    "text_muted": "#94A3B8"
-  },
   "slides": [
     {
-      "id": "hero",
+      "id": "slide-01-hero",
       "type": "stage_3d",
-      "duration_sec": 2.8,
+      "layout": "stage_3d",
       "image": "../photos/hero-flatlay.png",
+      "duration_sec": 2.8,
       "auto_trim_screenshot": true,
       "camera_preset": "tilt_reveal",
       "depth_strength": 0.35,
       "avatar": "none",
       "badge": "XXAO SPORT",
+      "h1": "2-IN-1 HYBRID WRIST CUFF",
+      "sub": "Cable Cuff + Lifting Strap · Zero Gear Swaps",
       "hooks": [
         "2-IN-1 HYBRID WRIST CUFF",
         "STOP LETTING GRIP KILL YOUR SETS"
-      ],
-      "sub": "Cable Cuff + Lifting Strap · Zero Gear Swaps"
+      ]
     },
     {
-      "id": "demo_tricep_pushdown",
+      "id": "slide-02-tricep-pushdown",
       "type": "stage_3d",
+      "layout": "stage_3d",
+      "image": "",
       "duration_sec": 3.5,
-      "avatar": "wireframe_body",
       "camera_preset": "orbit_gentle",
+      "avatar": "wireframe_body",
       "badge": "CUFF MODE · 01",
       "h1": "CABLE TRICEP PUSHDOWN",
       "sub": "Pure Elbow Extension · Zero Wrist Strain",
-      "highlight_zones": ["tricep"],
+      "highlight_zones": [
+        { "zone": "tricepR", "tone": "target" }
+      ],
       "rig_keyframes": [
         {
           "t": 0.0,
@@ -75,28 +77,31 @@
       "props": [
         {
           "type": "cable",
-          "from_world": [0.35, 1.85, 0.4],
-          "to_joint": "wristR",
-          "label": "Carabiner → Dual D-Rings"
+          "anchor": "wristR",
+          "from": [0.35, 1.85, 0.4]
         },
         {
           "type": "dangling_strap",
-          "anchor_joint": "wristR",
+          "anchor": "wristR",
           "length": 0.33,
           "damping": 0.92
         }
       ]
     },
     {
-      "id": "demo_lateral_raise",
+      "id": "slide-03-lateral-raise",
       "type": "stage_3d",
+      "layout": "stage_3d",
+      "image": "",
       "duration_sec": 3.5,
-      "avatar": "wireframe_body",
       "camera_preset": "orbit_gentle",
+      "avatar": "wireframe_body",
       "badge": "CUFF MODE · 02",
       "h1": "CABLE LATERAL RAISE",
       "sub": "Direct Delt Isolation · Bypass Grip Fatigue",
-      "highlight_zones": ["lateral_delt"],
+      "highlight_zones": [
+        { "zone": "lateral_deltR", "tone": "target" }
+      ],
       "rig_keyframes": [
         {
           "t": 0.0,
@@ -132,79 +137,161 @@
       "props": [
         {
           "type": "cable",
-          "from_world": [-0.55, 0.75, 0.2],
-          "to_joint": "wristR",
-          "label": "Wrist Bypassed · Pure Delt Load"
+          "anchor": "wristR",
+          "from": [-0.55, 0.75, 0.2]
         },
         {
           "type": "dangling_strap",
-          "anchor_joint": "wristR",
+          "anchor": "wristR",
           "length": 0.33,
           "damping": 0.92
         }
       ]
     },
     {
-      "id": "macro_specs",
-      "type": "spec_cards",
-      "duration_sec": 3.5,
-      "badge": "HARDWARE & BUILD",
-      "h1": "ENGINEERED FOR HEAVY LOAD",
-      "cards": [
-        {
-          "title": "13-INCH NYLON STRAP",
-          "detail": "High-strength polyester & cotton anti-slip weave",
-          "image": "../photos/details-grid.png",
-          "auto_trim_screenshot": true,
-          "crop": [0.02, 0.08, 0.46, 0.40]
+      "id": "slide-04-hardware",
+      "image": "../photos/strap-closeup.png",
+      "duration_sec": 3.2,
+      "layout": "callout_pointers",
+      "depth_layer": true,
+      "auto_trim_screenshot": true,
+      "sfx": { "enter": "metallic_snap", "accent": "ui_tick", "exit": "whoosh" },
+      "copy": {
+        "en_soft": {
+          "badge": "HARDWARE & BUILD",
+          "headline": "ENGINEERED FOR HEAVY LOAD",
+          "depth_text": "SPEC",
+          "callouts": [
+            { "zone": "top-right", "label": "DUAL STEEL D-RINGS", "sublabel": "Clip straight to cable carabiner" },
+            { "zone": "bottom-left", "label": "13-INCH NYLON STRAP", "sublabel": "High-strength polyester & cotton weave" }
+          ]
         },
-        {
-          "title": "DUAL STEEL D-RINGS",
-          "detail": "Reinforced heavy-duty hooks for instant cable clipping",
-          "image": "../photos/details-grid.png",
-          "auto_trim_screenshot": true,
-          "crop": [0.52, 0.08, 0.46, 0.40]
+        "en_hard": {
+          "badge": "HEAVY DUTY",
+          "headline": "ZERO SLIP HARDWARE",
+          "depth_text": "LOCKED",
+          "callouts": [
+            { "zone": "top-right", "label": "DUAL STEEL D-RINGS", "sublabel": "Instant cable lock-in" },
+            { "zone": "bottom-left", "label": "13\" NYLON STRAP", "sublabel": "Built for heavy pulls" }
+          ]
         },
-        {
-          "title": "0.31\" PADDED LINING",
-          "detail": "Thick anti-slip wrist cushion + reinforced end stitching",
-          "image": "../photos/details-grid.png",
-          "auto_trim_screenshot": true,
-          "crop": [0.02, 0.52, 0.46, 0.40]
+        "bm_soft": {
+          "badge": "REKAAN KUKUH",
+          "headline": "DIREKA UNTUK BEBAN BERAT",
+          "depth_text": "SPEK",
+          "callouts": [
+            { "zone": "top-right", "label": "CINCIN D KELULI BERGANDA", "sublabel": "Klip terus ke kabel" },
+            { "zone": "bottom-left", "label": "TALI NILON 13 INCI", "sublabel": "Tenunan poliester & kapas tahan lasak" }
+          ]
+        },
+        "bm_hard": {
+          "badge": "TAHAN LASAK",
+          "headline": "PERKAKASAN ANTI LICIN",
+          "depth_text": "KUKUH",
+          "callouts": [
+            { "zone": "top-right", "label": "CINCIN D KELULI", "sublabel": "Kunci kabel pantas" },
+            { "zone": "bottom-left", "label": "TALI NILON 13\"", "sublabel": "Untuk tarikan berat" }
+          ]
         }
-      ]
+      }
     },
     {
-      "id": "real_proof",
-      "type": "split_showcase",
-      "duration_sec": 2.5,
-      "badge": "REAL FIT",
-      "h1": "CUFF OR STRAP IN SECONDS",
-      "sub": "Secure Velcro lock · Zero digging into wrists",
-      "images": [
-        {
-          "src": "../photos/review-wrist.png",
-          "auto_trim_screenshot": true
-        },
-        {
-          "src": "../photos/strap-closeup.png",
-          "auto_trim_screenshot": true
-        }
-      ]
-    },
-    {
-      "id": "sizing_outro",
-      "type": "sizing_card",
+      "id": "slide-05-real-fit",
+      "image": "../photos/review-wrist.png",
       "duration_sec": 2.8,
-      "badge": "SIZING GUIDE",
-      "h1": "FITS 6.5\" – 8.2\" WRISTS",
-      "sub": "16.5 – 20.8 cm · Measure wrist circumference",
-      "pills": [
-        "13\" Strap Length",
-        "0.31\" Cushion",
-        "Adjustable Velcro"
-      ],
-      "cta": "Tap Yellow Basket to Upgrade Your Pulls"
+      "layout": "spec_pills",
+      "depth_layer": true,
+      "auto_trim_screenshot": true,
+      "sfx": { "enter": "sub_hit", "accent": "ui_tick", "exit": "whoosh" },
+      "copy": {
+        "en_soft": {
+          "badge": "REAL FIT",
+          "headline": "CUFF OR STRAP IN SECONDS",
+          "subheadline": "Zero digging into wrists · Adjustable Velcro lock",
+          "depth_text": "XXAO",
+          "spec_pills": [
+            "13\" Nylon & Cotton Strap",
+            "Dual Steel D-Rings",
+            "0.31\" Anti-Slip Padding"
+          ]
+        },
+        "en_hard": {
+          "badge": "2-IN-1 HYBRID",
+          "headline": "ONE PAIR. EVERY PULL.",
+          "subheadline": "Swap from cables to heavy rows instantly",
+          "depth_text": "HYBRID",
+          "spec_pills": [
+            "13\" Nylon & Cotton Strap",
+            "Dual Steel D-Rings",
+            "0.31\" Anti-Slip Padding"
+          ]
+        },
+        "bm_soft": {
+          "badge": "PADANAN SEBENAR",
+          "headline": "CUFF ATAU TALI DALAM SESAAT",
+          "subheadline": "Selesa di pergelangan · Kunci Velcro boleh laras",
+          "depth_text": "XXAO",
+          "spec_pills": [
+            "Tali Nilon & Kapas 13\"",
+            "Cincin D Keluli Berganda",
+            "Pad Anti-Licin 0.31\""
+          ]
+        },
+        "bm_hard": {
+          "badge": "HIBRID 2-DALAM-1",
+          "headline": "SATU PASANG. SEMUA LATIHAN.",
+          "subheadline": "Tukar kabel ke angkatan berat serta-merta",
+          "depth_text": "HIBRID",
+          "spec_pills": [
+            "Tali Nilon & Kapas 13\"",
+            "Cincin D Keluli Berganda",
+            "Pad Anti-Licin 0.31\""
+          ]
+        }
+      }
+    },
+    {
+      "id": "slide-06-sizing-outro",
+      "image": "../photos/sizing-chart.png",
+      "duration_sec": 2.8,
+      "layout": "outro",
+      "depth_layer": false,
+      "auto_trim_screenshot": true,
+      "sfx": { "enter": "riser", "accent": "chime", "exit": "none" },
+      "copy": {
+        "en_soft": {
+          "badge": "SIZING GUIDE",
+          "headline": "FITS 6.5\" – 8.2\" WRISTS",
+          "subheadline": "16.5 – 20.8 cm · Measure wrist circumference",
+          "depth_text": "READY",
+          "cta_label": "Tap Yellow Basket",
+          "promo_pill": "2-IN-1 CUFF + STRAP"
+        },
+        "en_hard": {
+          "badge": "READY STOCK",
+          "headline": "UPGRADE YOUR CABLE DAYS",
+          "subheadline": "Fits 6.5\" – 8.2\" wrists · Fast shipping",
+          "depth_text": "SHOP",
+          "cta_label": "Tap Yellow Basket",
+          "promo_pill": "2-IN-1 CUFF + STRAP"
+        },
+        "bm_soft": {
+          "badge": "PANDUAN SAIZ",
+          "headline": "SESUAI PERGELANGAN 6.5\" – 8.2\"",
+          "subheadline": "16.5 – 20.8 cm · Ukur lilitan pergelangan tangan",
+          "depth_text": "SEDIA",
+          "cta_label": "Tekan Beg Kuning",
+          "promo_pill": "CUFF + TALI 2-DALAM-1"
+        },
+        "bm_hard": {
+          "badge": "STOK SEDIA",
+          "headline": "NAIK TARAF LATIHAN KABEL",
+          "subheadline": "Saiz 6.5\" – 8.2\" · Penghantaran pantas",
+          "depth_text": "BELI",
+          "cta_label": "Tekan Beg Kuning",
+          "promo_pill": "CUFF + TALI 2-DALAM-1"
+        }
+      }
     }
   ]
 }
