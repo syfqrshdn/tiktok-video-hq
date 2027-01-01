@@ -1,1 +1,210 @@
-
+{
+  "product_slug": "xxao-hybrid-wrist-cuff",
+  "video_name": "01-cuff-mode",
+  "brand": "XXAO SPORT",
+  "render_mode": "draft",
+  "fps": 60,
+  "resolution": { "width": 1080, "height": 1920 },
+  "theme": {
+    "background": "#0B0E14",
+    "surface": "#151A23",
+    "accent": "#E63946",
+    "aligned": "#22C55E",
+    "text_primary": "#F8FAFC",
+    "text_muted": "#94A3B8"
+  },
+  "slides": [
+    {
+      "id": "hero",
+      "type": "stage_3d",
+      "duration_sec": 2.8,
+      "image": "../photos/hero-flatlay.png",
+      "auto_trim_screenshot": true,
+      "camera_preset": "tilt_reveal",
+      "depth_strength": 0.35,
+      "avatar": "none",
+      "badge": "XXAO SPORT",
+      "hooks": [
+        "2-IN-1 HYBRID WRIST CUFF",
+        "STOP LETTING GRIP KILL YOUR SETS"
+      ],
+      "sub": "Cable Cuff + Lifting Strap · Zero Gear Swaps"
+    },
+    {
+      "id": "demo_tricep_pushdown",
+      "type": "stage_3d",
+      "duration_sec": 3.5,
+      "avatar": "wireframe_body",
+      "camera_preset": "orbit_gentle",
+      "badge": "CUFF MODE · 01",
+      "h1": "CABLE TRICEP PUSHDOWN",
+      "sub": "Pure Elbow Extension · Zero Wrist Strain",
+      "highlight_zones": ["tricep"],
+      "rig_keyframes": [
+        {
+          "t": 0.0,
+          "loop": true,
+          "joints": {
+            "spine": [0, 0, 0],
+            "shoulderR": [0, 0, 0],
+            "elbowR": [110, 0, 0],
+            "wristR": [0, 0, 0]
+          }
+        },
+        {
+          "t": 0.5,
+          "loop": true,
+          "joints": {
+            "spine": [0, 0, 0],
+            "shoulderR": [0, 0, 0],
+            "elbowR": [5, 0, 0],
+            "wristR": [0, 0, 0]
+          }
+        },
+        {
+          "t": 1.0,
+          "loop": true,
+          "joints": {
+            "spine": [0, 0, 0],
+            "shoulderR": [0, 0, 0],
+            "elbowR": [110, 0, 0],
+            "wristR": [0, 0, 0]
+          }
+        }
+      ],
+      "props": [
+        {
+          "type": "cable",
+          "from_world": [0.35, 1.85, 0.4],
+          "to_joint": "wristR",
+          "label": "Carabiner → Dual D-Rings"
+        },
+        {
+          "type": "dangling_strap",
+          "anchor_joint": "wristR",
+          "length": 0.33,
+          "damping": 0.92
+        }
+      ]
+    },
+    {
+      "id": "demo_lateral_raise",
+      "type": "stage_3d",
+      "duration_sec": 3.5,
+      "avatar": "wireframe_body",
+      "camera_preset": "orbit_gentle",
+      "badge": "CUFF MODE · 02",
+      "h1": "CABLE LATERAL RAISE",
+      "sub": "Direct Delt Isolation · Bypass Grip Fatigue",
+      "highlight_zones": ["lateral_delt"],
+      "rig_keyframes": [
+        {
+          "t": 0.0,
+          "loop": true,
+          "joints": {
+            "spine": [0, 0, 0],
+            "shoulderR": [0, 0, -15],
+            "elbowR": [15, 0, 0],
+            "wristR": [0, 0, 0]
+          }
+        },
+        {
+          "t": 0.5,
+          "loop": true,
+          "joints": {
+            "spine": [0, 0, 0],
+            "shoulderR": [0, 0, 88],
+            "elbowR": [15, 0, 0],
+            "wristR": [0, 0, 0]
+          }
+        },
+        {
+          "t": 1.0,
+          "loop": true,
+          "joints": {
+            "spine": [0, 0, 0],
+            "shoulderR": [0, 0, -15],
+            "elbowR": [15, 0, 0],
+            "wristR": [0, 0, 0]
+          }
+        }
+      ],
+      "props": [
+        {
+          "type": "cable",
+          "from_world": [-0.55, 0.75, 0.2],
+          "to_joint": "wristR",
+          "label": "Wrist Bypassed · Pure Delt Load"
+        },
+        {
+          "type": "dangling_strap",
+          "anchor_joint": "wristR",
+          "length": 0.33,
+          "damping": 0.92
+        }
+      ]
+    },
+    {
+      "id": "macro_specs",
+      "type": "spec_cards",
+      "duration_sec": 3.5,
+      "badge": "HARDWARE & BUILD",
+      "h1": "ENGINEERED FOR HEAVY LOAD",
+      "cards": [
+        {
+          "title": "13-INCH NYLON STRAP",
+          "detail": "High-strength polyester & cotton anti-slip weave",
+          "image": "../photos/details-grid.png",
+          "auto_trim_screenshot": true,
+          "crop": [0.02, 0.08, 0.46, 0.40]
+        },
+        {
+          "title": "DUAL STEEL D-RINGS",
+          "detail": "Reinforced heavy-duty hooks for instant cable clipping",
+          "image": "../photos/details-grid.png",
+          "auto_trim_screenshot": true,
+          "crop": [0.52, 0.08, 0.46, 0.40]
+        },
+        {
+          "title": "0.31\" PADDED LINING",
+          "detail": "Thick anti-slip wrist cushion + reinforced end stitching",
+          "image": "../photos/details-grid.png",
+          "auto_trim_screenshot": true,
+          "crop": [0.02, 0.52, 0.46, 0.40]
+        }
+      ]
+    },
+    {
+      "id": "real_proof",
+      "type": "split_showcase",
+      "duration_sec": 2.5,
+      "badge": "REAL FIT",
+      "h1": "CUFF OR STRAP IN SECONDS",
+      "sub": "Secure Velcro lock · Zero digging into wrists",
+      "images": [
+        {
+          "src": "../photos/review-wrist.png",
+          "auto_trim_screenshot": true
+        },
+        {
+          "src": "../photos/strap-closeup.png",
+          "auto_trim_screenshot": true
+        }
+      ]
+    },
+    {
+      "id": "sizing_outro",
+      "type": "sizing_card",
+      "duration_sec": 2.8,
+      "badge": "SIZING GUIDE",
+      "h1": "FITS 6.5\" – 8.2\" WRISTS",
+      "sub": "16.5 – 20.8 cm · Measure wrist circumference",
+      "pills": [
+        "13\" Strap Length",
+        "0.31\" Cushion",
+        "Adjustable Velcro"
+      ],
+      "cta": "Tap Yellow Basket to Upgrade Your Pulls"
+    }
+  ]
+}
