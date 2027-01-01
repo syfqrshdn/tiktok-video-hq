@@ -48,12 +48,11 @@
           "attach": "wrist_cuff"
         },
         "dangling_strap": {
-          "enabled": true,
-          "length": 0.33
+          "enabled": true
         },
         "telemetry": [
-          { "label": "WRIST JOINT: 0% LOAD", "type": "neutral" },
-          { "label": "MOTOR UNIT RECRUITMENT ↑", "type": "peak" }
+          { "label": "WRIST JOINT: 0% LOAD" },
+          { "label": "MOTOR UNIT RECRUITMENT ↑" }
         ]
       },
       "copy": {
@@ -99,12 +98,11 @@
           "attach": "wrist_cuff"
         },
         "dangling_strap": {
-          "enabled": true,
-          "length": 0.33
+          "enabled": true
         },
         "telemetry": [
-          { "label": "GRIP FATIGUE: BYPASSED", "type": "neutral" },
-          { "label": "MOTOR UNIT RECRUITMENT ↑", "type": "peak" }
+          { "label": "GRIP FATIGUE: BYPASSED" },
+          { "label": "MOTOR UNIT RECRUITMENT ↑" }
         ]
       },
       "copy": {
