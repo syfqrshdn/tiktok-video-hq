@@ -15,263 +15,204 @@
       "type": "stage_3d",
       "layout": "stage_3d",
       "image": "../photos/IMG_3720.png",
-      "duration_sec": 2.8,
+      "duration_sec": 2.6,
       "auto_trim_screenshot": true,
       "camera_preset": "tilt_reveal",
       "depth_strength": 0.35,
       "avatar": "none",
-      "badge": "XXAO SPORT",
-      "h1": "2-IN-1 HYBRID WRIST CUFF",
-      "sub": "Cable Cuff + Lifting Strap · Zero Gear Swaps",
+      "badge": "XXAO SPORT · BIOMECHANICS",
+      "h1": "ELIMINATE WRIST INVOLVEMENT",
+      "sub": "Bypass Grip Fatigue · Unlock Higher Motor Unit Recruitment",
       "hooks": [
-        "2-IN-1 HYBRID WRIST CUFF",
+        "ELIMINATE WRIST INVOLVEMENT",
         "STOP LETTING GRIP KILL YOUR SETS"
       ]
     },
     {
       "id": "slide-02-tricep-pushdown",
-      "type": "stage_3d",
-      "layout": "stage_3d",
       "image": "",
-      "duration_sec": 3.5,
-      "camera_preset": "orbit_gentle",
-      "avatar": "wireframe_body",
-      "badge": "CUFF MODE · 01",
-      "h1": "CABLE TRICEP PUSHDOWN",
-      "sub": "Pure Elbow Extension · Zero Wrist Strain",
-      "highlight_zones": [
-        { "zone": "tricepR", "tone": "target" }
-      ],
-      "rig_keyframes": [
-        {
-          "t": 0.0,
-          "loop": true,
-          "joints": {
-            "spine": [0, 0, 0],
-            "shoulderR": [0, 0, 0],
-            "elbowR": [110, 0, 0],
-            "wristR": [0, 0, 0]
-          }
+      "duration_sec": 3.6,
+      "layout": "biomechanics_2d",
+      "depth_layer": false,
+      "sfx": { "enter": "sub_hit", "accent": "ui_tick", "exit": "whoosh" },
+      "biomechanics_config": {
+        "view": "side_arm",
+        "highlight_muscle": "tricep",
+        "keyframes": [
+          { "t": 0.0, "shoulder_deg": 0, "elbow_deg": 110, "loop": true },
+          { "t": 0.5, "shoulder_deg": 0, "elbow_deg": 10, "loop": true },
+          { "t": 1.0, "shoulder_deg": 0, "elbow_deg": 110, "loop": true }
+        ],
+        "cable": {
+          "pulley": [0.78, 0.12],
+          "attach": "wrist_cuff"
         },
-        {
-          "t": 0.5,
-          "loop": true,
-          "joints": {
-            "spine": [0, 0, 0],
-            "shoulderR": [0, 0, 0],
-            "elbowR": [5, 0, 0],
-            "wristR": [0, 0, 0]
-          }
+        "dangling_strap": {
+          "enabled": true,
+          "length": 0.33
         },
-        {
-          "t": 1.0,
-          "loop": true,
-          "joints": {
-            "spine": [0, 0, 0],
-            "shoulderR": [0, 0, 0],
-            "elbowR": [110, 0, 0],
-            "wristR": [0, 0, 0]
-          }
+        "telemetry": [
+          { "label": "WRIST JOINT: 0% LOAD", "type": "neutral" },
+          { "label": "MOTOR UNIT RECRUITMENT ↑", "type": "peak" }
+        ]
+      },
+      "copy": {
+        "en_soft": {
+          "badge": "CUFF MODE · 01",
+          "headline": "CABLE TRICEP PUSHDOWN",
+          "subheadline": "Humerus locked · Pure elbow extension with zero wrist torque"
+        },
+        "en_hard": {
+          "badge": "CUFF MODE · 01",
+          "headline": "PURE TRICEP ISOLATION",
+          "subheadline": "Zero wrist involvement · Maximum motor unit recruitment"
+        },
+        "bm_soft": {
+          "badge": "MOD CUFF · 01",
+          "headline": "CABLE TRICEP PUSHDOWN",
+          "subheadline": "Siku terkunci · Tiada beban pada pergelangan tangan"
+        },
+        "bm_hard": {
+          "badge": "MOD CUFF · 01",
+          "headline": "ISOLASI TRICEP MAKSIMUM",
+          "subheadline": "Sifar tekanan pergelangan · Pengaktifan otot lebih tinggi"
         }
-      ],
-      "props": [
-        {
-          "type": "cable",
-          "anchor": "wristR",
-          "from": [0.35, 1.85, 0.4]
-        },
-        {
-          "type": "dangling_strap",
-          "anchor": "wristR",
-          "length": 0.33,
-          "damping": 0.92
-        }
-      ]
+      }
     },
     {
       "id": "slide-03-lateral-raise",
-      "type": "stage_3d",
-      "layout": "stage_3d",
       "image": "",
-      "duration_sec": 3.5,
-      "camera_preset": "orbit_gentle",
-      "avatar": "wireframe_body",
-      "badge": "CUFF MODE · 02",
-      "h1": "CABLE LATERAL RAISE",
-      "sub": "Direct Delt Isolation · Bypass Grip Fatigue",
-      "highlight_zones": [
-        { "zone": "lateral_deltR", "tone": "target" }
-      ],
-      "rig_keyframes": [
-        {
-          "t": 0.0,
-          "loop": true,
-          "joints": {
-            "spine": [0, 0, 0],
-            "shoulderR": [0, 0, -15],
-            "elbowR": [15, 0, 0],
-            "wristR": [0, 0, 0]
-          }
+      "duration_sec": 3.6,
+      "layout": "biomechanics_2d",
+      "depth_layer": false,
+      "sfx": { "enter": "sub_hit", "accent": "ui_tick", "exit": "whoosh" },
+      "biomechanics_config": {
+        "view": "front_3_4",
+        "highlight_muscle": "lateral_delt",
+        "keyframes": [
+          { "t": 0.0, "shoulder_deg": 10, "elbow_deg": 15, "loop": true },
+          { "t": 0.5, "shoulder_deg": 88, "elbow_deg": 15, "loop": true },
+          { "t": 1.0, "shoulder_deg": 10, "elbow_deg": 15, "loop": true }
+        ],
+        "cable": {
+          "pulley": [0.18, 0.72],
+          "attach": "wrist_cuff"
         },
-        {
-          "t": 0.5,
-          "loop": true,
-          "joints": {
-            "spine": [0, 0, 0],
-            "shoulderR": [0, 0, 88],
-            "elbowR": [15, 0, 0],
-            "wristR": [0, 0, 0]
-          }
+        "dangling_strap": {
+          "enabled": true,
+          "length": 0.33
         },
-        {
-          "t": 1.0,
-          "loop": true,
-          "joints": {
-            "spine": [0, 0, 0],
-            "shoulderR": [0, 0, -15],
-            "elbowR": [15, 0, 0],
-            "wristR": [0, 0, 0]
-          }
+        "telemetry": [
+          { "label": "GRIP FATIGUE: BYPASSED", "type": "neutral" },
+          { "label": "MOTOR UNIT RECRUITMENT ↑", "type": "peak" }
+        ]
+      },
+      "copy": {
+        "en_soft": {
+          "badge": "CUFF MODE · 02",
+          "headline": "CABLE LATERAL RAISE",
+          "subheadline": "Direct lateral delt tension · No forearm takeover"
+        },
+        "en_hard": {
+          "badge": "CUFF MODE · 02",
+          "headline": "BYPASS GRIP FATIGUE",
+          "subheadline": "Direct cable-to-cuff line · Pure side delt load"
+        },
+        "bm_soft": {
+          "badge": "MOD CUFF · 02",
+          "headline": "CABLE LATERAL RAISE",
+          "subheadline": "Ketegangan terus ke bahu sisi · Tanpa keletihan genggaman"
+        },
+        "bm_hard": {
+          "badge": "MOD CUFF · 02",
+          "headline": "TIADA LAGI LENGUH GENGGAMAN",
+          "subheadline": "Beban terus ke bahu sisi · Pengaktifan otot maksimum"
         }
-      ],
-      "props": [
-        {
-          "type": "cable",
-          "anchor": "wristR",
-          "from": [-0.55, 0.75, 0.2]
-        },
-        {
-          "type": "dangling_strap",
-          "anchor": "wristR",
-          "length": 0.33,
-          "damping": 0.92
-        }
-      ]
+      }
     },
     {
-      "id": "slide-04-hardware",
-      "image": "../photos/IMG_3709.png",
-      "duration_sec": 3.2,
-      "layout": "callout_pointers",
-      "depth_layer": true,
+      "id": "slide-04-macro-hardware",
+      "image": "../photos/IMG_3710.png",
+      "duration_sec": 3.8,
+      "layout": "macro_inspect",
+      "depth_layer": false,
       "auto_trim_screenshot": true,
       "sfx": { "enter": "metallic_snap", "accent": "ui_tick", "exit": "whoosh" },
+      "macro_items": [
+        {
+          "image": "../photos/IMG_3710.png",
+          "auto_trim_screenshot": true,
+          "crop": [0.02, 0.08, 0.46, 0.40],
+          "title": "13-INCH NYLON STRAP",
+          "detail": "High-strength polyester & cotton anti-slip weave"
+        },
+        {
+          "image": "../photos/IMG_3710.png",
+          "auto_trim_screenshot": true,
+          "crop": [0.52, 0.08, 0.46, 0.40],
+          "title": "DUAL STEEL D-RINGS",
+          "detail": "Reinforced heavy-duty rings for instant carabiner clip"
+        },
+        {
+          "image": "../photos/IMG_3710.png",
+          "auto_trim_screenshot": true,
+          "crop": [0.02, 0.52, 0.46, 0.40],
+          "title": "0.31\" PADDED LINING",
+          "detail": "Thick anti-slip wrist cushion · Zero digging under load"
+        }
+      ],
       "copy": {
         "en_soft": {
           "badge": "HARDWARE & BUILD",
           "headline": "ENGINEERED FOR HEAVY LOAD",
-          "depth_text": "SPEC",
-          "callouts": [
-            { "zone": "top-right", "label": "DUAL STEEL D-RINGS", "sublabel": "Clip straight to cable carabiner" },
-            { "zone": "bottom-left", "label": "13-INCH NYLON STRAP", "sublabel": "High-strength polyester & cotton weave" }
-          ]
+          "subheadline": "2-in-1 Cable Cuff + Lifting Strap"
         },
         "en_hard": {
           "badge": "HEAVY DUTY",
           "headline": "ZERO SLIP HARDWARE",
-          "depth_text": "LOCKED",
-          "callouts": [
-            { "zone": "top-right", "label": "DUAL STEEL D-RINGS", "sublabel": "Instant cable lock-in" },
-            { "zone": "bottom-left", "label": "13\" NYLON STRAP", "sublabel": "Built for heavy pulls" }
-          ]
+          "subheadline": "Clip straight to cables · Wrap straight to bars"
         },
         "bm_soft": {
           "badge": "REKAAN KUKUH",
           "headline": "DIREKA UNTUK BEBAN BERAT",
-          "depth_text": "SPEK",
-          "callouts": [
-            { "zone": "top-right", "label": "CINCIN D KELULI BERGANDA", "sublabel": "Klip terus ke kabel" },
-            { "zone": "bottom-left", "label": "TALI NILON 13 INCI", "sublabel": "Tenunan poliester & kapas tahan lasak" }
-          ]
+          "subheadline": "Cuff Kabel + Tali Angkat 2-dalam-1"
         },
         "bm_hard": {
           "badge": "TAHAN LASAK",
           "headline": "PERKAKASAN ANTI LICIN",
-          "depth_text": "KUKUH",
-          "callouts": [
-            { "zone": "top-right", "label": "CINCIN D KELULI", "sublabel": "Kunci kabel pantas" },
-            { "zone": "bottom-left", "label": "TALI NILON 13\"", "sublabel": "Untuk tarikan berat" }
-          ]
+          "subheadline": "Klip terus ke kabel · Lilit terus ke bar"
         }
       }
     },
     {
-      "id": "slide-05-real-fit",
-      "image": "../photos/IMG_3717.png",
-      "duration_sec": 2.8,
-      "layout": "spec_pills",
-      "depth_layer": true,
-      "auto_trim_screenshot": true,
-      "sfx": { "enter": "sub_hit", "accent": "ui_tick", "exit": "whoosh" },
-      "copy": {
-        "en_soft": {
-          "badge": "REAL FIT",
-          "headline": "CUFF OR STRAP IN SECONDS",
-          "subheadline": "Zero digging into wrists · Adjustable Velcro lock",
-          "depth_text": "XXAO",
-          "spec_pills": [
-            "13\" Nylon & Cotton Strap",
-            "Dual Steel D-Rings",
-            "0.31\" Anti-Slip Padding"
-          ]
-        },
-        "en_hard": {
-          "badge": "2-IN-1 HYBRID",
-          "headline": "ONE PAIR. EVERY PULL.",
-          "subheadline": "Swap from cables to heavy rows instantly",
-          "depth_text": "HYBRID",
-          "spec_pills": [
-            "13\" Nylon & Cotton Strap",
-            "Dual Steel D-Rings",
-            "0.31\" Anti-Slip Padding"
-          ]
-        },
-        "bm_soft": {
-          "badge": "PADANAN SEBENAR",
-          "headline": "CUFF ATAU TALI DALAM SESAAT",
-          "subheadline": "Selesa di pergelangan · Kunci Velcro boleh laras",
-          "depth_text": "XXAO",
-          "spec_pills": [
-            "Tali Nilon & Kapas 13\"",
-            "Cincin D Keluli Berganda",
-            "Pad Anti-Licin 0.31\""
-          ]
-        },
-        "bm_hard": {
-          "badge": "HIBRID 2-DALAM-1",
-          "headline": "SATU PASANG. SEMUA LATIHAN.",
-          "subheadline": "Tukar kabel ke angkatan berat serta-merta",
-          "depth_text": "HIBRID",
-          "spec_pills": [
-            "Tali Nilon & Kapas 13\"",
-            "Cincin D Keluli Berganda",
-            "Pad Anti-Licin 0.31\""
-          ]
-        }
-      }
-    },
-    {
-      "id": "slide-06-sizing-outro",
-      "image": "../photos/IMG_3714.png",
+      "id": "slide-05-sizing-outro",
+      "image": "",
       "duration_sec": 2.8,
       "layout": "outro",
       "depth_layer": false,
-      "auto_trim_screenshot": true,
       "sfx": { "enter": "riser", "accent": "chime", "exit": "none" },
       "copy": {
         "en_soft": {
           "badge": "SIZING GUIDE",
           "headline": "FITS 6.5\" – 8.2\" WRISTS",
           "subheadline": "16.5 – 20.8 cm · Measure wrist circumference",
-          "depth_text": "READY",
+          "spec_pills": [
+            "13\" Strap Length",
+            "0.31\" Cushion",
+            "Dual Steel D-Rings"
+          ],
           "cta_label": "Tap Yellow Basket",
           "promo_pill": "2-IN-1 CUFF + STRAP"
         },
         "en_hard": {
           "badge": "READY STOCK",
           "headline": "UPGRADE YOUR CABLE DAYS",
-          "subheadline": "Fits 6.5\" – 8.2\" wrists · Fast shipping",
-          "depth_text": "SHOP",
+          "subheadline": "Fits 6.5\" – 8.2\" wrists (16.5 – 20.8 cm)",
+          "spec_pills": [
+            "13\" Strap Length",
+            "0.31\" Cushion",
+            "Dual Steel D-Rings"
+          ],
           "cta_label": "Tap Yellow Basket",
           "promo_pill": "2-IN-1 CUFF + STRAP"
         },
@@ -279,15 +220,23 @@
           "badge": "PANDUAN SAIZ",
           "headline": "SESUAI PERGELANGAN 6.5\" – 8.2\"",
           "subheadline": "16.5 – 20.8 cm · Ukur lilitan pergelangan tangan",
-          "depth_text": "SEDIA",
+          "spec_pills": [
+            "Tali 13\"",
+            "Kusyen 0.31\"",
+            "Cincin D Keluli Berganda"
+          ],
           "cta_label": "Tekan Beg Kuning",
           "promo_pill": "CUFF + TALI 2-DALAM-1"
         },
         "bm_hard": {
           "badge": "STOK SEDIA",
           "headline": "NAIK TARAF LATIHAN KABEL",
-          "subheadline": "Saiz 6.5\" – 8.2\" · Penghantaran pantas",
-          "depth_text": "BELI",
+          "subheadline": "Saiz 6.5\" – 8.2\" (16.5 – 20.8 cm)",
+          "spec_pills": [
+            "Tali 13\"",
+            "Kusyen 0.31\"",
+            "Cincin D Keluli Berganda"
+          ],
           "cta_label": "Tekan Beg Kuning",
           "promo_pill": "CUFF + TALI 2-DALAM-1"
         }
