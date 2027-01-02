@@ -210,7 +210,7 @@ jobs:
 
   render:
     name: Render (${{ matrix.label }})
-    needs: discover_videos
+    needs: [intake, discover_videos]
     if: needs.discover_videos.outputs.has_targets == 'true'
     strategy:
       fail-fast: false
@@ -220,5 +220,6 @@ jobs:
       product_slug: ${{ matrix.product_slug }}
       video_config: ${{ matrix.video_config }}
       render_mode_override: ${{ inputs.render_mode_override || '' }}
+      vault_ref: ${{ needs.intake.outputs.commit_sha || 'main' }}
       engine_ref: "v1"
     secrets: inherit
