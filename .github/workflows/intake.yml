@@ -5,6 +5,21 @@ on:
     types:
       - opened
       - labeled
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "GitHub Issue number to process (e.g. 11)"
+        required: true
+        type: string
+      render_mode_override:
+        description: "Optional render mode override (leave blank to use generated config)"
+        required: false
+        type: choice
+        default: ""
+        options:
+          - ""
+          - draft
+          - final
 
 permissions:
   contents: write
@@ -12,42 +27,96 @@ permissions:
   actions: read
 
 concurrency:
-  group: intake-${{ github.event.issue.number }}
+  group: intake-${{ github.event.issue.number || inputs.issue_number || github.run_id }}
   cancel-in-progress: false
 
 jobs:
   prepare:
     name: Parse Intake Inputs
     if: >-
-      github.event.issue.user.login == 'syfqrshdn' &&
-      github.actor == 'syfqrshdn' &&
-      (
-        (github.event.action == 'opened' && contains(github.event.issue.labels.*.name, 'produce-video')) ||
-        (github.event.action == 'labeled' && github.event.label.name == 'produce-video')
+      github.actor == 'syfqrshdn' && (
+        github.event_name == 'workflow_dispatch' ||
+        (
+          github.event.issue.user.login == 'syfqrshdn' && (
+            (github.event.action == 'opened' && (contains(github.event.issue.labels.*.name, 'produce-video') || startsWith(github.event.issue.title, '[Product]'))) ||
+            (github.event.action == 'labeled' && github.event.label.name == 'produce-video')
+          )
+        )
       )
     runs-on: ubuntu-latest
     outputs:
+      issue_number: ${{ steps.extract.outputs.issue_number }}
+      issue_title: ${{ steps.extract.outputs.issue_title }}
+      issue_body: ${{ steps.extract.outputs.issue_body }}
       angle_count: ${{ steps.extract.outputs.angle_count }}
+      base_sha: ${{ steps.extract.outputs.base_sha }}
 
     steps:
-      - name: Extract angle_count from issue body
+      - name: Load issue payload & extract intake inputs
         id: extract
         env:
-          ISSUE_BODY: ${{ github.event.issue.body }}
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          DISPATCH_ISSUE_NUMBER: ${{ inputs.issue_number }}
+          EVENT_ISSUE_NUMBER: ${{ github.event.issue.number }}
+          EVENT_ISSUE_TITLE: ${{ github.event.issue.title }}
+          EVENT_ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
           python3 - <<'PY'
-          import os, re
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import uuid
 
-          body = os.environ.get("ISSUE_BODY") or ""
+          repo = os.environ["REPO"]
+          event_name = os.environ.get("EVENT_NAME", "")
+
+          if event_name == "workflow_dispatch":
+              raw_num = (os.environ.get("DISPATCH_ISSUE_NUMBER") or "").strip().lstrip("#")
+              if not raw_num.isdigit():
+                  print(f"Error: Invalid issue_number '{raw_num}'.", file=sys.stderr)
+                  sys.exit(1)
+              issue_json = subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/issues/{raw_num}"],
+                  text=True,
+              )
+              issue = json.loads(issue_json)
+              issue_number = str(issue["number"])
+              issue_title = issue.get("title") or ""
+              issue_body = issue.get("body") or ""
+          else:
+              issue_number = (os.environ.get("EVENT_ISSUE_NUMBER") or "").strip()
+              issue_title = os.environ.get("EVENT_ISSUE_TITLE") or ""
+              issue_body = os.environ.get("EVENT_ISSUE_BODY") or ""
+
           m = re.search(
               r"^#{2,4}[ \t]*(?:Number of Video Angles|Angle Count|Angles)[ \t]*\r?\n+\s*([345])\b",
-              body,
+              issue_body,
               flags=re.IGNORECASE | re.MULTILINE,
           )
           angle_count = m.group(1) if m else "3"
-          print(f"Resolved angle_count={angle_count}")
+
+          # Snapshot current default-branch HEAD SHA so discover_videos diffs only intake commits
+          base_sha = subprocess.check_output(
+              ["gh", "api", f"repos/{repo}/git/ref/heads/main", "--jq", ".object.sha"],
+              text=True,
+          ).strip()
+
+          print(f"Prepared issue #{issue_number} ({issue_title!r}), angle_count={angle_count}, base_sha={base_sha[:7]}")
+
+          def append_output(fh, key: str, value: str) -> None:
+              delim = f"EOF_{uuid.uuid4().hex}"
+              fh.write(f"{key}<<{delim}\n{value}\n{delim}\n")
+
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"angle_count={angle_count}\n")
+              append_output(out, "issue_number", issue_number)
+              append_output(out, "issue_title", issue_title)
+              append_output(out, "issue_body", issue_body)
+              append_output(out, "angle_count", angle_count)
+              append_output(out, "base_sha", base_sha)
           PY
 
   intake:
@@ -55,9 +124,101 @@ jobs:
     needs: prepare
     uses: syfqrshdn/video-studio-engine/.github/workflows/intake-product.yml@v1
     with:
-      issue_number: ${{ github.event.issue.number }}
-      issue_title: ${{ github.event.issue.title }}
-      issue_body: ${{ github.event.issue.body }}
+      issue_number: ${{ fromJSON(needs.prepare.outputs.issue_number) }}
+      issue_title: ${{ needs.prepare.outputs.issue_title }}
+      issue_body: ${{ needs.prepare.outputs.issue_body }}
       angle_count: ${{ fromJSON(needs.prepare.outputs.angle_count) }}
+      engine_ref: "v1"
+    secrets: inherit
+
+  discover_videos:
+    name: Discover Generated Video Configs
+    needs: [prepare, intake]
+    runs-on: ubuntu-latest
+    outputs:
+      has_targets: ${{ steps.resolve.outputs.has_targets }}
+      matrix: ${{ steps.resolve.outputs.matrix }}
+
+    steps:
+      - name: Checkout updated main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Find video configs committed by intake
+        id: resolve
+        env:
+          BASE_SHA: ${{ needs.prepare.outputs.base_sha }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          base_sha = (os.environ.get("BASE_SHA") or "").strip()
+          MULTI_RE = re.compile(r"^products/([^/]+)/videos/([^/]+)\.json$")
+          LEGACY_RE = re.compile(r"^products/([^/]+)/project\.json$")
+
+          if base_sha:
+              res = subprocess.run(
+                  ["git", "diff", "--name-only", "--diff-filter=ACMR", base_sha, "HEAD"],
+                  check=True,
+                  capture_output=True,
+                  text=True,
+              )
+          else:
+              res = subprocess.run(
+                  ["git", "diff", "--name-only", "--diff-filter=ACMR", "HEAD~1", "HEAD"],
+                  check=True,
+                  capture_output=True,
+                  text=True,
+              )
+
+          targets = []
+          seen = set()
+          for path_str in sorted(line.strip() for line in res.stdout.splitlines() if line.strip()):
+              if path_str in seen or not Path(path_str).is_file():
+                  continue
+              m_multi = MULTI_RE.match(path_str)
+              m_legacy = LEGACY_RE.match(path_str)
+              if m_multi:
+                  seen.add(path_str)
+                  slug, vid = m_multi.group(1), m_multi.group(2)
+                  targets.append({
+                      "label": f"{slug} / {vid}",
+                      "product_slug": slug,
+                      "video_config": path_str,
+                  })
+              elif m_legacy:
+                  seen.add(path_str)
+                  slug = m_legacy.group(1)
+                  targets.append({
+                      "label": f"{slug} / project",
+                      "product_slug": slug,
+                      "video_config": path_str,
+                  })
+
+          has_targets = "true" if targets else "false"
+          print(f"Discovered {len(targets)} generated video config(s): {json.dumps(targets)}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"has_targets={has_targets}\n")
+              out.write(f"matrix={json.dumps({'include': targets})}\n")
+          PY
+
+  render:
+    name: Render (${{ matrix.label }})
+    needs: discover_videos
+    if: needs.discover_videos.outputs.has_targets == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.discover_videos.outputs.matrix) }}
+    uses: syfqrshdn/video-studio-engine/.github/workflows/render-product.yml@v1
+    with:
+      product_slug: ${{ matrix.product_slug }}
+      video_config: ${{ matrix.video_config }}
+      render_mode_override: ${{ inputs.render_mode_override || '' }}
       engine_ref: "v1"
     secrets: inherit
