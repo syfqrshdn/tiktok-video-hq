@@ -1,0 +1,73 @@
+name: "New Product Factory"
+description: "Submit a new product with specs and iPhone photos to automatically generate 3–5 video angles."
+title: "[Product] "
+labels:
+  - "produce-video"
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a product from your phone to automatically generate multi-angle `stealth_matte` video configs, extract factual specs, and trigger rendering.
+
+  - type: input
+    id: product_name
+    attributes:
+      label: "Product Name"
+      description: "Full display name of the product (max 80 chars)."
+      placeholder: "e.g. Atlas Originals Lever Belt"
+    validations:
+      required: true
+
+  - type: input
+    id: product_slug
+    attributes:
+      label: "Product Slug"
+      description: "Optional kebab-case folder slug under products/ (leave blank to auto-generate)."
+      placeholder: "e.g. atlas-lever-belt"
+    validations:
+      required: false
+
+  - type: input
+    id: tiktok_shop_url
+    attributes:
+      label: "TikTok Shop URL"
+      description: "Direct link to the product listing (optional)."
+      placeholder: "https://shop.tiktok.com/..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: specs_notes
+    attributes:
+      label: "Specs, Pros & Review Notes"
+      description: "Paste verified dimensions, materials, key pros, sizing notes, or real buyer feedback."
+      placeholder: |
+        - Material: ...
+        - Dimensions / Sizes: ...
+        - Key Pros: ...
+        - Buyer Notes: ...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: angle_count
+    attributes:
+      label: "Number of Video Angles"
+      description: "How many distinct video angles should be generated?"
+      options:
+        - "3"
+        - "4"
+        - "5"
+      default: 0
+    validations:
+      required: true
+
+  - type: textarea
+    id: product_photos
+    attributes:
+      label: "Product Photos"
+      description: "Tap inside this box and attach 3–5 clean, text-free product/macro photos from your iPhone."
+      placeholder: "Tap to attach 3–5 clean product or macro photos..."
+    validations:
+      required: false

@@ -1,0 +1,63 @@
+name: Automated Product Intake
+
+on:
+  issues:
+    types:
+      - opened
+      - labeled
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+concurrency:
+  group: intake-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Parse Intake Inputs
+    if: >-
+      github.event.issue.user.login == 'syfqrshdn' &&
+      github.actor == 'syfqrshdn' &&
+      (
+        (github.event.action == 'opened' && contains(github.event.issue.labels.*.name, 'produce-video')) ||
+        (github.event.action == 'labeled' && github.event.label.name == 'produce-video')
+      )
+    runs-on: ubuntu-latest
+    outputs:
+      angle_count: ${{ steps.extract.outputs.angle_count }}
+
+    steps:
+      - name: Extract angle_count from issue body
+        id: extract
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+
+          body = os.environ.get("ISSUE_BODY") or ""
+          m = re.search(
+              r"^#{2,4}[ \t]*(?:Number of Video Angles|Angle Count|Angles)[ \t]*\r?\n+\s*([345])\b",
+              body,
+              flags=re.IGNORECASE | re.MULTILINE,
+          )
+          angle_count = m.group(1) if m else "3"
+          print(f"Resolved angle_count={angle_count}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"angle_count={angle_count}\n")
+          PY
+
+  intake:
+    name: Generate Product Angles
+    needs: prepare
+    uses: syfqrshdn/video-studio-engine/.github/workflows/intake-product.yml@v1
+    with:
+      issue_number: ${{ github.event.issue.number }}
+      issue_title: ${{ github.event.issue.title }}
+      issue_body: ${{ github.event.issue.body }}
+      angle_count: ${{ fromJSON(needs.prepare.outputs.angle_count) }}
+      engine_ref: "v1"
+    secrets: inherit
