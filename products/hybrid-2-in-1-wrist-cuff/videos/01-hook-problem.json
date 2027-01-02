@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "product_slug": "hybrid-2-in-1-wrist-cuff",
+  "product_name": "Hybrid 2-in-1 Wrist Cuff",
+  "render_mode": "final",
+  "render_targets": [
+    "all"
+  ],
+  "theme": "stealth_matte",
+  "motion_preset": "sleek_tech",
+  "closing_style": "angle_aware",
+  "slides": [
+    {
+      "id": "slide-1",
+      "image": "slides/01-slide.jpg",
+      "duration_sec": 3.5,
+      "layout": "hero_hook",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {},
+      "copy": {
+        "en_soft": {
+          "headline": "Tired of wrist straps slipping mid-set?",
+          "subheadline": "Switch to dual steel D-rings and a thickened pad for steady support.",
+          "badge": "GYM STRUGGLE"
+        },
+        "en_hard": {
+          "headline": "Slipping straps ruin heavy lifts fast.",
+          "subheadline": "Lock wrists down with dual steel D-rings and reinforced webbing.",
+          "badge": "STOP SLIPPING"
+        },
+        "bm_soft": {
+          "headline": "Strap pergelangan selalu longgar masa angkat?",
+          "subheadline": "Cuba dual D-ring besi dan pad tebal untuk cengkaman lebih stabil.",
+          "badge": "MASALAH GYM"
+        },
+        "bm_hard": {
+          "headline": "Tali licin ganggu fokus masa angkat berat.",
+          "subheadline": "Kunci kemas guna dual D-ring besi dan tali webbing tahan lasak.",
+          "badge": "ASYIK LONGGAR?"
+        }
+      }
+    },
+    {
+      "id": "slide-2",
+      "image": "slides/03-slide.jpg",
+      "duration_sec": 4.2,
+      "layout": "callout_pointers",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {},
+      "copy": {
+        "en_soft": {
+          "headline": "Made to stay locked and feel cushioned",
+          "subheadline": "High-tension webbing, padded comfort, and dual steel rings work together.",
+          "badge": "BUILT FOR CONTROL",
+          "callouts": [
+            {
+              "zone": "top-left",
+              "label": "Dual steel D-Ring lock system"
+            },
+            {
+              "zone": "mid-right",
+              "label": "Thickened padded wrist cushion"
+            },
+            {
+              "zone": "bottom-left",
+              "label": "Reinforced high-tension webbing"
+            }
+          ]
+        },
+        "en_hard": {
+          "headline": "Zero wobble from single-ring weakness",
+          "subheadline": "Dual steel D-rings and reinforced stitching built for daily gym sessions.",
+          "badge": "LOCKED IN",
+          "callouts": [
+            {
+              "zone": "top-left",
+              "label": "Dual steel D-Rings resist slip"
+            },
+            {
+              "zone": "mid-right",
+              "label": "Thick pad cuts harsh friction"
+            },
+            {
+              "zone": "bottom-left",
+              "label": "Stitched high-tension webbing"
+            }
+          ]
+        },
+        "bm_soft": {
+          "headline": "Lebih kemas di tangan, selesa dipakai lama",
+          "subheadline": "Gabungan tali webbing tebal, pad lembut dan dua D-ring besi.",
+          "badge": "DIREKA STABIL",
+          "callouts": [
+            {
+              "zone": "top-left",
+              "label": "Sistem kunci dual D-Ring besi"
+            },
+            {
+              "zone": "mid-right",
+              "label": "Pad tebal selesa di pergelangan"
+            },
+            {
+              "zone": "bottom-left",
+              "label": "Webbing tegang jahitan kukuh"
+            }
+          ]
+        },
+        "bm_hard": {
+          "headline": "Lebih stabil berbanding jenis satu ring",
+          "subheadline": "Dual D-ring besi dan jahitan diperkukuh untuk latihan gym harian.",
+          "badge": "CENGKAM KEMAS",
+          "callouts": [
+            {
+              "zone": "top-left",
+              "label": "Dual D-Ring besi tak mudah lari"
+            },
+            {
+              "zone": "mid-right",
+              "label": "Pad tebal bantu kurang geseran"
+            },
+            {
+              "zone": "bottom-left",
+              "label": "Webbing tegang jahitan padu"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "slide-3",
+      "image": "slides/02-slide.jpg",
+      "duration_sec": 4,
+      "layout": "spec_pills",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {},
+      "copy": {
+        "en_soft": {
+          "headline": "Everything your daily lifts need",
+          "subheadline": "Full-length straps sized for gym workouts with durable hardware.",
+          "badge": "VERIFIED SPECS",
+          "spec_pills": [
+            "Dual steel D-Ring lock system",
+            "High-tension webbing, reinforced stitch",
+            "Thickened wrist comfort pad",
+            "34cm/14.39in (L) x 22cm/8.6in (W)"
+          ]
+        },
+        "en_hard": {
+          "headline": "Real hardware built for heavy lifting",
+          "subheadline": "Check the exact build specs before you train again.",
+          "badge": "SPEC CHECK",
+          "spec_pills": [
+            "Dual steel D-Rings prevent slipping",
+            "Reinforced high-tension webbing",
+            "Thickened pad for long workouts",
+            "34cm/14.39in (L) x 22cm/8.6in (W)"
+          ]
+        },
+        "bm_soft": {
+          "headline": "Spek lengkap untuk latihan harian",
+          "subheadline": "Potongan penuh dengan perkakasan besi tahan lasak untuk gym.",
+          "badge": "SPESIFIKASI",
+          "spec_pills": [
+            "Sistem kunci dual D-Ring besi",
+            "Webbing tegang jahitan kukuh",
+            "Pad pergelangan tebal & selesa",
+            "34cm/14.39in (L) x 22cm/8.6in (W)"
+          ]
+        },
+        "bm_hard": {
+          "headline": "Spesifikasi padu untuk angkat berat",
+          "subheadline": "Tengok sendiri saiz dan binaan kukuh sebelum tekan beg kuning.",
+          "badge": "SEMAK SPEK",
+          "spec_pills": [
+            "Dual D-Ring besi elak melorot",
+            "Webbing tegang jahitan kukuh",
+            "Pad tebal untuk sesi gym lama",
+            "34cm/14.39in (L) x 22cm/8.6in (W)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "slide-4",
+      "image": "slides/04-slide.jpg",
+      "duration_sec": 3.8,
+      "layout": "outro",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {},
+      "copy": {
+        "en_soft": {
+          "headline": "Lift with steadier wrist comfort",
+          "subheadline": "Grab the Hybrid 2-in-1 Wrist Cuff in the yellow basket today.",
+          "badge": "GYM UPGRADE",
+          "cta_label": "Tap Yellow Basket to Get Yours",
+          "promo_pill": "Hybrid 2-in-1 • Dual Steel D-Rings"
+        },
+        "en_hard": {
+          "headline": "Upgrade your cuffs before next gym session",
+          "subheadline": "Dual steel D-rings and thick padding ready in the yellow basket.",
+          "badge": "FIX YOUR GRIP",
+          "cta_label": "Checkout Yellow Basket Now",
+          "promo_pill": "Reinforced Build • Ready to Train"
+        },
+        "bm_soft": {
+          "headline": "Angkat lebih yakin dan selesa di gym",
+          "subheadline": "Dapatkan Hybrid 2-in-1 Wrist Cuff terus di beg kuning sekarang.",
+          "badge": "UPGRADE GYM",
+          "cta_label": "Tekan Beg Kuning Sekarang",
+          "promo_pill": "Hybrid 2-in-1 • Dual D-Ring Besi"
+        },
+        "bm_hard": {
+          "headline": "Jangan biar tali longgar kacau sesi gym",
+          "subheadline": "Dual D-ring besi dan pad tebal sedia ada dalam beg kuning.",
+          "badge": "TUKAR SEKARANG",
+          "cta_label": "Grab Dekat Beg Kuning Sekarang",
+          "promo_pill": "Jahitan Kukuh • Pad Selesa"
+        }
+      }
+    }
+  ]
+}

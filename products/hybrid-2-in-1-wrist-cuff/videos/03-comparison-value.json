@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "product_slug": "hybrid-2-in-1-wrist-cuff",
+  "product_name": "Hybrid 2-in-1 Wrist Cuff",
+  "render_mode": "final",
+  "render_targets": [
+    "all"
+  ],
+  "theme": "stealth_matte",
+  "motion_preset": "sleek_tech",
+  "closing_style": "angle_aware",
+  "slides": [
+    {
+      "id": "slide-01",
+      "image": "slides/01-slide.jpg",
+      "duration_sec": 3,
+      "layout": "hero_hook",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {},
+      "copy": {
+        "en_soft": {
+          "headline": "Why Single-Ring Cuffs Fall Short",
+          "subheadline": "Dual steel D-rings keep your wrists locked in through heavy lifts.",
+          "depth_text": "VALUE PROOF",
+          "badge": "WORTH THE UPGRADE",
+          "promo_pill": "Hybrid 2-in-1 Design"
+        },
+        "en_hard": {
+          "headline": "Single-Ring Slip vs Dual-Ring Lock",
+          "subheadline": "Upgrade to dual steel D-rings and reinforced webbing built for heavy gym sets.",
+          "depth_text": "DUAL D-RING",
+          "badge": "STOP BUYING CHEAP CUFFS",
+          "promo_pill": "Built For Heavy Training"
+        },
+        "bm_soft": {
+          "headline": "Beza Cuff Biasa vs Dual D-Ring",
+          "subheadline": "D-ring keluli berkembar bantu cengkam kemas masa angkat berat.",
+          "depth_text": "BUKTI NILAI",
+          "badge": "MEMANG BERBALOI",
+          "promo_pill": "Rekaan Hibrid 2-dalam-1"
+        },
+        "bm_hard": {
+          "headline": "Cuff Biasa Mudah Longgar. Ini Lebih Padu",
+          "subheadline": "Tukar ke dual D-ring keluli dengan webbing tahan lasak untuk set berat harian.",
+          "depth_text": "KUNCI KEMAS",
+          "badge": "JANGAN SALAH PILIH",
+          "promo_pill": "Tahan Lasak Untuk Gim"
+        }
+      }
+    },
+    {
+      "id": "slide-02",
+      "image": "slides/03-slide.jpg",
+      "duration_sec": 4,
+      "layout": "comparison_split",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {},
+      "copy": {
+        "en_soft": {
+          "headline": "Standard Cuffs vs Hybrid 2-in-1",
+          "subheadline": "See where stability, stitching, and wrist comfort really differ.",
+          "depth_text": "COMPARE",
+          "badge": "SIDE-BY-SIDE",
+          "comparison": {
+            "left_title": "Single-Ring Basic",
+            "left_specs": [
+              "Single-ring clasp design",
+              "Lighter standard padding",
+              "Basic strap stitching"
+            ],
+            "right_title": "Hybrid 2-in-1 Cuff",
+            "right_specs": [
+              "Dual steel D-ring lock",
+              "Thickened wrist pad cushion",
+              "Reinforced high-tension webbing"
+            ]
+          }
+        },
+        "en_hard": {
+          "headline": "Why Gym-Goers Switch To Dual D-Rings",
+          "subheadline": "Less slipping, better wrist cushion, and stronger webbing under load.",
+          "depth_text": "VS STANDARD",
+          "badge": "DIRECT COMPARISON",
+          "comparison": {
+            "left_title": "Basic Single-Ring",
+            "left_specs": [
+              "Prone to shifting on lifts",
+              "Thinner wrist comfort",
+              "Standard strap build"
+            ],
+            "right_title": "Hybrid 2-in-1 Cuff",
+            "right_specs": [
+              "Dual steel D-ring anti-slip",
+              "Thickened friction cushion",
+              "High-tension reinforced stitch"
+            ]
+          }
+        },
+        "bm_soft": {
+          "headline": "Cuff Biasa vs Hybrid 2-in-1",
+          "subheadline": "Tengok sendiri beza stabiliti, jahitan dan keselesaan pergelangan tangan.",
+          "depth_text": "BANDINGKAN",
+          "badge": "PERBANDINGAN",
+          "comparison": {
+            "left_title": "Cuff Satu Ring",
+            "left_specs": [
+              "Rekaan satu ring biasa",
+              "Pad pergelangan lebih nipis",
+              "Jahitan tali asas"
+            ],
+            "right_title": "Hybrid 2-in-1 Cuff",
+            "right_specs": [
+              "Dual D-ring keluli anti-gelincir",
+              "Pad tebal lebih selesa",
+              "Webbing regangan tinggi kukuh"
+            ]
+          }
+        },
+        "bm_hard": {
+          "headline": "Sebab Ramai Upgrade Ke Dual D-Ring",
+          "subheadline": "Kurang risiko longgar, lebih selesa dan tahan untuk latihan harian.",
+          "depth_text": "UPGRADE",
+          "badge": "BEZA KETARA",
+          "comparison": {
+            "left_title": "Single-Ring Murah",
+            "left_specs": [
+              "Mudah longgar masa angkat",
+              "Kurang kusyen geseran",
+              "Tali nipis kurang kukuh"
+            ],
+            "right_title": "Hybrid 2-in-1 Cuff",
+            "right_specs": [
+              "Kunci dual D-ring keluli",
+              "Pad tebal kurang geseran",
+              "Jahitan diperkuat tahan lasak"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "slide-03",
+      "image": "slides/02-slide.jpg",
+      "duration_sec": 3.5,
+      "layout": "spec_pills",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {},
+      "copy": {
+        "en_soft": {
+          "headline": "Built For Daily Gym Stability",
+          "subheadline": "Practical dimensions and durable hardware made for long sessions.",
+          "depth_text": "SPEC PROOF",
+          "badge": "VERIFIED SPECS",
+          "spec_pills": [
+            "Dual steel D-ring lock system",
+            "High-tension reinforced webbing",
+            "Thickened cushioned wrist pad",
+            "Size: 34cm/14.39in x 22cm/8.6in"
+          ]
+        },
+        "en_hard": {
+          "headline": "Everything You Pay For, Verified",
+          "subheadline": "No filler—just steel hardware, thick padding, and proper strap length.",
+          "depth_text": "NO FILLER",
+          "badge": "SPEC BREAKDOWN",
+          "spec_pills": [
+            "Dual steel D-rings prevent slip",
+            "Reinforced high-tension stitching",
+            "Thick wrist pad cuts friction",
+            "Fit: 34cm/14.39in x 22cm/8.6in"
+          ]
+        },
+        "bm_soft": {
+          "headline": "Direka Untuk Latihan Gim Harian",
+          "subheadline": "Saiz praktikal dan bahan kukuh supaya selesa dipakai sepanjang workout.",
+          "depth_text": "BUKTI SPEK",
+          "badge": "SPESIFIKASI SAH",
+          "spec_pills": [
+            "Sistem kunci dual D-ring keluli",
+            "Webbing kukuh jahitan diperkuat",
+            "Pad pergelangan tebal & selesa",
+            "Saiz: 34cm/14.39in x 22cm/8.6in"
+          ]
+        },
+        "bm_hard": {
+          "headline": "Apa Yang Anda Dapat, Semua Padu",
+          "subheadline": "Hardware keluli, pad tebal dan panjang tali ideal untuk angkatan stabil.",
+          "depth_text": "PADU",
+          "badge": "SPEK LENGKAP",
+          "spec_pills": [
+            "Dual D-ring keluli anti-longgar",
+            "Jahitan diperkuat tahan lasak",
+            "Pad tebal kurangkan geseran",
+            "Saiz: 34cm/14.39in x 22cm/8.6in"
+          ]
+        }
+      }
+    },
+    {
+      "id": "slide-04",
+      "image": "slides/04-slide.jpg",
+      "duration_sec": 3,
+      "layout": "outro",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {},
+      "copy": {
+        "en_soft": {
+          "headline": "Upgrade Your Wrist Support Today",
+          "subheadline": "Check the size (34cm x 22cm) and grab yours before the next gym session.",
+          "depth_text": "SHOP NOW",
+          "badge": "READY FOR TRAINING",
+          "cta_label": "Tap The Yellow Cart To Order",
+          "promo_pill": "Hybrid 2-in-1 • Dual Steel D-Ring"
+        },
+        "en_hard": {
+          "headline": "Lock In Better Stability Every Set",
+          "subheadline": "Skip flimsy single-ring straps—get reinforced webbing and dual D-rings.",
+          "depth_text": "GRAB IT",
+          "badge": "DON'T SETTLE FOR LESS",
+          "cta_label": "Check Out In The Yellow Cart Now",
+          "promo_pill": "34cm x 22cm • Daily Gym Ready"
+        },
+        "bm_soft": {
+          "headline": "Upgrade Sokongan Pergelangan Anda",
+          "subheadline": "Semak saiz 34cm x 22cm dan dapatkan sekarang untuk latihan lebih selesa.",
+          "depth_text": "BELI KINI",
+          "badge": "SEDIA UNTUK WORKOUT",
+          "cta_label": "Tekan Beg Kuning Untuk Order",
+          "promo_pill": "Hybrid 2-in-1 • Dual D-Ring Keluli"
+        },
+        "bm_hard": {
+          "headline": "Stabiliti Lebih Mantap Setiap Set",
+          "subheadline": "Tinggalkan cuff satu ring nipis—guna dual D-ring keluli & webbing kukuh.",
+          "depth_text": "CHECKOUT",
+          "badge": "JANGAN BUANG DUIT",
+          "cta_label": "Grab Terus Di Beg Kuning Sekarang",
+          "promo_pill": "34cm x 22cm • Sedia Latihan Harian"
+        }
+      }
+    }
+  ]
+}

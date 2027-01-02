@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "product_slug": "hybrid-2-in-1-wrist-cuff",
+  "product_name": "Hybrid 2-in-1 Wrist Cuff",
+  "render_mode": "final",
+  "render_targets": [
+    "all"
+  ],
+  "theme": "stealth_matte",
+  "motion_preset": "sleek_tech",
+  "closing_style": "angle_aware",
+  "slides": [
+    {
+      "id": "slide_01",
+      "image": "slides/01-slide.jpg",
+      "duration_sec": 3,
+      "layout": "hero_hook",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {},
+      "copy": {
+        "en_soft": {
+          "headline": "Look Closer At That Steel D-Ring Build",
+          "subheadline": "Dual steel D-rings and high-tension webbing built for steady lifting sessions.",
+          "badge": "BUILD & HARDWARE"
+        },
+        "en_hard": {
+          "headline": "Dual Steel D-Rings. Zero Slip Setup.",
+          "subheadline": "Built to lock tight under load with high-tension webbing and reinforced stitching.",
+          "badge": "HEAVY-DUTY DETAIL"
+        },
+        "bm_soft": {
+          "headline": "Tengok Dekat Kualiti D-Ring Besi Ini",
+          "subheadline": "D-ring besi berkembar dengan webbing tegang tinggi untuk sokongan latihan lebih stabil.",
+          "badge": "DETAIL BINAAN & BESI"
+        },
+        "bm_hard": {
+          "headline": "Dual D-Ring Besi. Tak Mudah Longgar.",
+          "subheadline": "Webbing tegang tinggi dengan jahitan kukuh untuk cengkaman mantap masa angkat berat.",
+          "badge": "SPESIFIKASI PADU"
+        }
+      }
+    },
+    {
+      "id": "slide_02",
+      "image": "slides/03-slide.jpg",
+      "duration_sec": 3,
+      "layout": "callout_pointers",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {},
+      "copy": {
+        "en_soft": {
+          "headline": "Every Stitch & Ring Built With Purpose",
+          "subheadline": "Thickened wrist padding meets polished steel hardware for daily gym comfort.",
+          "badge": "TACTILE CRAFT"
+        },
+        "en_hard": {
+          "headline": "Inspect The Stitching. Feel The Stability.",
+          "subheadline": "Dual steel rings outperform single-ring cuffs when your sets get heavier.",
+          "badge": "NO SHORTCUTS"
+        },
+        "bm_soft": {
+          "headline": "Setiap Jahitan & Besi Direka Teliti",
+          "subheadline": "Pad pergelangan tebal dan hardware besi kemas untuk keselesaan harian di gym.",
+          "badge": "JAHITAN KEMAS"
+        },
+        "bm_hard": {
+          "headline": "Tengok Jahitan Kukuh & Dual Ring Ini",
+          "subheadline": "Lebih stabil berbanding cuff satu ring bila mula angkat beban lebih berat.",
+          "badge": "BUKAN BIASA-BIASA"
+        }
+      }
+    },
+    {
+      "id": "slide_03",
+      "image": "slides/02-slide.jpg",
+      "duration_sec": 3,
+      "layout": "spec_pills",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {},
+      "copy": {
+        "en_soft": {
+          "headline": "Built For Long Sessions & Daily Use",
+          "subheadline": "Sized at 34cm x 22cm with plush cushioning that helps ease wrist friction.",
+          "badge": "VERIFIED SPECS"
+        },
+        "en_hard": {
+          "headline": "Real Specs. Zero Gym Fluff.",
+          "subheadline": "Dual D-ring lock, high-tension webbing, and thickened pad sized 34cm x 22cm.",
+          "badge": "HARDWARE FACTS"
+        },
+        "bm_soft": {
+          "headline": "Selesa Untuk Sesi Gym Lebih Lama",
+          "subheadline": "Saiz 34cm x 22cm dengan pad tebal bantu kurangkan geseran pada pergelangan tangan.",
+          "badge": "SPESIFIKASI ASAL"
+        },
+        "bm_hard": {
+          "headline": "Material Padu. Saiz Tepat 34cm x 22cm.",
+          "subheadline": "Kunci dual D-ring besi, webbing tegang tinggi, dan pad tebal tahan lasak.",
+          "badge": "FAKTA MATERIAL"
+        }
+      }
+    },
+    {
+      "id": "slide_04",
+      "image": "slides/04-slide.jpg",
+      "duration_sec": 3,
+      "layout": "outro",
+      "depth_layer": true,
+      "auto_studio": false,
+      "depth_config": {
+        "parallax_strength": 0.45,
+        "light_sweep_angle": 28,
+        "depth_text_opacity": 0.24,
+        "cutout_feather": 1.5
+      },
+      "sfx": {},
+      "copy": {
+        "en_soft": {
+          "headline": "Ready For Steadier Lifting Sessions?",
+          "subheadline": "Tap the yellow basket to check current pricing on the Hybrid 2-in-1 Wrist Cuff.",
+          "badge": "DAILY GYM ESSENTIAL",
+          "cta_label": "Check Hybrid Wrist Cuff",
+          "promo_pill": "Dual Steel D-Ring Pair"
+        },
+        "en_hard": {
+          "headline": "Upgrade Your Wrist Setup Today",
+          "subheadline": "Dual steel D-rings, reinforced stitching, thickened pad. Grab yours below.",
+          "badge": "LOCK IN STABILITY",
+          "cta_label": "Shop In Yellow Basket",
+          "promo_pill": "34cm x 22cm - Ready To Lift"
+        },
+        "bm_soft": {
+          "headline": "Sedia Untuk Latihan Lebih Stabil?",
+          "subheadline": "Tekan beg kuning untuk tengok harga terkini Hybrid 2-in-1 Wrist Cuff.",
+          "badge": "WAJIB ADA DI GYM",
+          "cta_label": "Tengok Di Beg Kuning",
+          "promo_pill": "Sepasang - Dual D-Ring Besi"
+        },
+        "bm_hard": {
+          "headline": "Tukar Ke Cuff Dual D-Ring Hari Ini",
+          "subheadline": "Dual D-ring besi, jahitan kukuh, pad tebal selesa. Terus grab di bawah.",
+          "badge": "UPGRADE GEAR GYM",
+          "cta_label": "Grab Di Beg Kuning Sekarang",
+          "promo_pill": "34cm x 22cm - Sokongan Mantap"
+        }
+      }
+    }
+  ]
+}
